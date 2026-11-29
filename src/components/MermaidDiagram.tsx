@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import mermaid from 'mermaid';
 
 interface MermaidDiagramProps {
   diagram: string;
@@ -11,11 +10,35 @@ interface MermaidDiagramProps {
 export function MermaidDiagram({ diagram, className }: MermaidDiagramProps) {
   const [svg, setSvg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mermaidReady, setMermaidReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const scriptRef = useRef<HTMLScriptElement | null>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    // Load mermaid from CDN to avoid Next.js SWC/ESM build issues
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+    script.async = true;
+    script.onload = () => {
+      setMermaidReady(true);
+      scriptRef.current = script;
+    };
+    script.onerror = () => {
+      setError('Failed to load mermaid library from CDN');
+    };
+    document.head.appendChild(script);
 
+    return () => {
+      if (scriptRef.current && document.head.contains(scriptRef.current)) {
+        document.head.removeChild(scriptRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!containerRef.current || !mermaidReady || !(window as any).mermaid) return;
+
+    const mermaid = (window as any).mermaid;
     mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
@@ -48,7 +71,7 @@ export function MermaidDiagram({ diagram, className }: MermaidDiagramProps) {
     };
 
     renderMermaid();
-  }, [diagram]);
+  }, [diagram, mermaidReady]);
 
   if (error) {
     return (
