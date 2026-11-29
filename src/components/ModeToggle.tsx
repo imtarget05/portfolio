@@ -19,11 +19,10 @@ export function ModeToggle() {
   if (pathname.startsWith('/roles/') || pathname.startsWith('/projects/') || pathname.startsWith('/cv') || pathname.startsWith('/immersive')) {
     return null;
   }
-
   const nextMode: PortfolioMode = mode === 'recruiter' ? 'technical-lead' : 'recruiter';
 
   return (
-    <div className="fixed top-24 right-4 z-50 flex flex-col items-end gap-2">
+    <div style={{ position: 'fixed', top: '6rem', right: '1rem', zIndex: 80 }} className="flex flex-col items-end gap-2">
       <button
         onClick={() => setMode(nextMode)}
         className={`p-3 rounded-lg border border-border bg-card text-foreground shadow-lg transition-all ${isTechnicalLead ? 'ring-2 ring-primary' : ''}`}

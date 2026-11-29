@@ -23,29 +23,20 @@ render deploys list --service <service-id>
 render deploys redeploy --deploy-id <previous-deploy-id>
 ```
 
-### Cloudflare Workers (API)
+### Cloudflare Workers (API & Immersive Static Assets)
 ```bash
 # List deployments
-wrangler deployments list
+npx wrangler deployments list --config workers/portfolio-api/wrangler.jsonc
+npx wrangler deployments list --config immersive/wrangler.jsonc
 
 # Rollback to previous version
-wrangler rollback --env production
+npx wrangler rollback --config workers/portfolio-api/wrangler.jsonc
+npx wrangler rollback --config immersive/wrangler.jsonc
 
 # Or deploy previous known-good commit
 git checkout <previous-commit>
-wrangler deploy
-```
-
-### Cloudflare Pages (Immersive 3D Static Assets)
-```bash
-# Via Cloudflare Dashboard:
-# 1. Go to Pages → immersive-3d → Deployments
-# 2. Select previous deployment
-# 3. Click "Promote to production"
-
-# Via Wrangler:
-wrangler pages deployment list --project-name=immersive-3d
-wrangler pages deployment rollback --project-name=immersive-3d --deployment-id <id>
+npx wrangler deploy --config workers/portfolio-api/wrangler.jsonc
+npx wrangler deploy --config immersive/wrangler.jsonc
 ```
 
 ## Emergency Contacts

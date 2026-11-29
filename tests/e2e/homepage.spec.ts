@@ -34,7 +34,7 @@ test('project detail page loads', async ({ page }) => {
 
 test('career center page loads', async ({ page }) => {
   await page.goto('/cv');
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Career Center|Trung tâm Nghề nghiệp/i })).toBeVisible();
 });
 
 test('immersive page loads', async ({ page }) => {
@@ -42,7 +42,22 @@ test('immersive page loads', async ({ page }) => {
   await expect(page.locator('h1')).toBeVisible();
 });
 
+test('immersive reduced-motion fallback renders without errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/immersive');
+  await expect(page.locator('h1')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('homepage does not display unverified numeric claims', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#stats')).toBeVisible();
+  await expect(page.locator('#stats')).not.toContainText('1,460+');
+});
+
 test('skills page loads', async ({ page }) => {
   await page.goto('/skills');
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Skills & Capabilities|Kỹ năng & Khả năng/i })).toBeVisible();
 });

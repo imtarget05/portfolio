@@ -10,12 +10,13 @@ export const metadata = {
 };
 
 interface ProjectDetailProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-export default function ProjectDetail({ params }: ProjectDetailProps) {
+export default async function ProjectDetail({ params }: ProjectDetailProps) {
+  const { slug } = await params;
   const lang: 'en' | 'vi' = 'en';
-  const project: Project | undefined = projects.find((p) => p.id === params.slug);
+  const project: Project | undefined = projects.find((p) => p.id === slug);
   if (!project) notFound();
   const evidence = projectEvidence[project.id];
 

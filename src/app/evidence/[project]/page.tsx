@@ -1,7 +1,6 @@
 import { projects } from '@/content/data';
 import { projectEvidence } from '@/content/projectEvidence';
 import { Metadata } from 'next';
-import { useLang } from '@/components/LanguageProvider';
 import { ShieldAlert, Layers, ExternalLink, ArrowUpRight } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -9,9 +8,9 @@ export const metadata: Metadata = {
   description: 'Verified engineering evidence and limitations',
 };
 
-export default function EvidencePage({ params }: { params: { project: string } }) {
-  const projectId = params.project as string;
-  const { lang } = useLang();
+export default async function EvidencePage({ params }: { params: Promise<{ project: string }> }) {
+  const { project: projectId } = await params;
+  const lang = 'en';
 
   const project = projects.find((p) => p.id === projectId);
   const evidence = projectEvidence[projectId];

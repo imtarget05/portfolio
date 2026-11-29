@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
+import { ModeProvider } from '@/components/ModeProvider';
+import { LanguageProvider } from '@/components/LanguageProvider';
+import { ModeToggle } from '@/components/ModeToggle';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' });
@@ -47,7 +50,12 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} font-sans antialiased min-h-screen flex flex-col`}>
         <NextThemesProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <ModeProvider>
+            <LanguageProvider>
+              {children}
+              <ModeToggle />
+            </LanguageProvider>
+          </ModeProvider>
         </NextThemesProvider>
       </body>
     </html>

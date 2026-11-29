@@ -1,51 +1,50 @@
-# Engineering Universe — verification snapshot
+# Engineering Evidence Portfolio — verification snapshot
 
-Date: 2026-11-28 (Asia/Ho_Chi_Minh). Statuses describe observed results, not intended architecture.
+Date: 2026-11-28 / 2026-11-30 (Asia/Ho_Chi_Minh). PASS requires command output or provider/runtime evidence. Configuration and dry-runs do not prove production deployment.
 
-## Current source topology
+## Source and production mapping
 
-```mermaid
-flowchart TD
-  Visitor --> Next["Next.js application"]
-  Next --> Pages["Role, project and portfolio pages"]
-  Next --> Chat["Chat API routes"]
-  Chat --> Neon["Neon via DATABASE_URL, when configured"]
-  Visitor --> Vite["Vite immersive application"]
-  Visitor --> Worker["Portfolio API Worker, configured"]
-  Worker --> Content["Project and evidence source data"]
-```
+| Diagram block / flow | Source/configuration | Observed evidence | Status |
+| --- | --- | --- | --- |
+| Hybrid Next.js portfolio | `src/app`, `Dockerfile`, `render.yaml` | Next.js `15.5.29` standalone build passes locally; Render public URL `https://portfolio-of-mainguyenbinhtan.onrender.com` responds `404` (`x-render-routing: no-server`) | BLOCKED (Render) |
+| Six role pages | `src/app/roles/[role]/page.tsx` | All 6 role routes (`/roles/backend`, `devops`, `ai`, `network`, `bank`, `erp`) + 404 verified in Playwright (desktop & mobile) | PASS (local) / BLOCKED (Render) |
+| Vite / Three.js Immersive | `immersive/`, `immersive/wrangler.jsonc` | Vite build & Vitest (1/1) pass; deployed to Cloudflare Workers Static Assets at `https://immersive-3d.tanmainguyenbinh.workers.dev` (Version `922280db-461f-4753-b76c-a367b93cb791`), HTTP/2 200 on `/` and JS bundle | PASS |
+| API Worker | `workers/portfolio-api/src/index.ts`, `workers/portfolio-api/wrangler.jsonc` | Local `wrangler dev` + live Cloudflare Workers deployment `https://portfolio-api.tanmainguyenbinh.workers.dev` (Version `f6fff6e2-0010-4078-b7cd-fb7d59643348`): `/api/health`, `/api/projects`, `/api/projects/flashsale`, `/api/roles/backend`, `/api/evidence/flashsale`, `/api/stats` all HTTP 200; `/api/unknown` 404; `POST /api/health` 405 | PASS |
+| Cloudflare custom-domain edge routing `/immersive/*`, `/api/*`, `/*` | Intended in architecture docs | Workers live on `*.workers.dev`, but no custom domain DNS/WAF/route binds `/*` Next.js SSR + `/api/*` + `/immersive/*` under one hostname | BLOCKED (custom domain / Next.js edge host) |
+| Contact API and rate limiting | `src/components/Contact.tsx`, `src/components/ApplyCTA.tsx`, `src/app/cv/page.tsx` | Intentionally kept as `mailto:` per ADR 015 for $0 MVP; no `/api/contact` or rate limiting deployed | DEVIATION DOCUMENTED (ADR 015) |
+| CI installation and quality gates | `.github/workflows/ci.yml` | Local `npm ci`, lint, typecheck, Next.js build, Vite build, Vitest, Gitleaks, 44/44 Playwright E2E, and Lighthouse CI all pass on branch `codex/complete-evidence-portfolio-mvp`; GitHub Actions run pending PR push | PASS (local) |
+| Preview → smoke → production → monitoring/rollback | `docs/architecture/13-rollback-runbook.md` | Cloudflare Workers `workers.dev` previews deployed & smoke-tested over HTTPS; Render `autoDeploy: false` and unavailable (`404`) | PARTIAL (CF Workers PASS, Render BLOCKED) |
+| Neon credential revocation | `docs/NEON_CREDENTIAL_REVOCATION.md` | Checklist only; no Neon provider confirmation | BLOCKED |
+| Public numeric claims | `src/components/EngineeringStats.tsx`, `workers/portfolio-api/src/index.ts` | Removed unverified `'60'` and `'1,460+'` fallbacks from `EngineeringStats.tsx`; verified by Playwright test | PASS |
 
-This describes code and configuration, not verified deployed resources or traffic routing. Vite static assets and the Worker have deployment configuration; Next.js remains a standalone Node application for Render. The relationship between deployed components, domain, DNS and HTTPS is unverified.
+## Git and live URLs
 
-## Checklist and evidence
+- `git fetch origin --prune`: succeeded.
+- Base commit `origin/main`: `85fa248b7de5149603ad957adfd101b85d89e9c2`.
+- Implementation branch: `codex/complete-evidence-portfolio-mvp`.
+- Render URL `https://portfolio-of-mainguyenbinhtan.onrender.com`: HTTP 404 (`x-render-routing: no-server`) for `/`, `/roles/backend`, `/immersive`.
+- Cloudflare API Worker: `https://portfolio-api.tanmainguyenbinh.workers.dev` (Version ID `f6fff6e2-0010-4078-b7cd-fb7d59643348`).
+- Cloudflare Immersive Static Assets: `https://immersive-3d.tanmainguyenbinh.workers.dev` (Version ID `922280db-461f-4753-b76c-a367b93cb791`).
 
-| Area | Status | Evidence / remaining work |
+## Local and live checks
+
+| Check | Status | Evidence |
 | --- | --- | --- |
-| Source and Git audit | PASS | Inspected tracked source and Git status. Initial HEAD `7764a858d20ad65a78548548732c474e1337dd5d` was ahead of origin by 3 with four modified files. During work HEAD moved externally to `32be07214bbe80d2eec49f130d8208f57b81cca0`; inspect provenance and diff before pushing. |
-| Neon credential revocation | BLOCKED | No verified Neon access or revocation result. `src/lib/db.ts` uses `DATABASE_URL`; environment-variable use does not revoke previously leaked secrets. Rotate the credential at Neon and update all environments. |
-| Dependency CVE scan | BLOCKED | Audits for root and immersive both exited 1 with DNS `ENOTFOUND registry.npmjs.org`. No vulnerability report available. |
-| Next.js and Cloudflare compatibility | NOT RUN | Standalone output exists, but no verified Next.js adapter build or complete Cloudflare deployment. |
-| Docker and Render configuration | NOT RUN | Config updated; Docker daemon access denied at Colima socket. Render fallback and rollback not exercised. |
-| Animation lifecycle | NOT RUN | Requires runtime and memory profiling. |
-| Next.js build | PASS | `npm run build` exited 0, generated 13 static pages; builds overlapped with frontend edits, so repeat sequentially on the final revision before release. |
-| Vite build | PASS | `npm run build --prefix immersive` exited 0. TypeScript and Vite completed. Main bundle: 55.56 kB gzip, Three.js chunk: 45.44 kB gzip. |
-| Recruiter / technical lead modes, six role pages, shared content, 3D simulations, IncidentIQ | NOT RUN | Source exists and targeted route fixes were made; end-to-end behavior and source accuracy are not fully verified. |
-| CVs, certificates, links | NOT RUN | Full asset, external link and factual audit remains. |
-| Wrangler | PARTIAL | API Worker and freshly built Immersive Static Assets both passed Wrangler dry-run. Six asset files detected. HTTP preview and deployment remain unverified. |
-| Unit and integration tests | PARTIAL | `npm test --prefix immersive` passed 1/1 after fixing the missing `motion.button` test mock. Integration tests remain unverified. |
-| Playwright | BLOCKED | Installed Playwright expects Chromium revision 1255. Cached headless Chromium revision 1148 exited during launch when tried explicitly. Browser E2E and WebGL remain unverified. |
-| TypeScript and ESLint | PASS | `npm run type-check` and `npm run lint` exited 0 after frontend changes; no ESLint warnings. |
-| Secret scanning | NOT RUN | Limited tracked-file pattern search is not a complete history scan; CI scan was strengthened but not run in GitHub. |
-| Lighthouse, viewport, WebGL, fallback, CPU/RAM/FPS, bundle size, leaks | NOT RUN | Requires browser runtime and repeatable measurements. No benchmarks asserted. |
-| CI/CD and staging | NOT RUN | CI configuration changed locally; no verified Actions run or staging smoke test. Automatic deployment was removed pending verified gates and staging. |
-| Cloudflare Workers, assets, DNS, HTTPS, security, rate limiting, secrets, logs, cost | BLOCKED | Cloudflare authentication could not refresh because its server was unreachable. No deployed resources, quota or costs verified. |
-| Production deployment and verification | BLOCKED | Quality gates incomplete, Cloudflare connectivity/auth unavailable and GitHub CLI tokens invalid. No deployment, production URL, CI run, runtime log or rollback test claimed. |
-| Architecture, ADR and runbook | NOT RUN | Source topology above is provisional; production infrastructure diagram, ADR and operational runbook need verified deployed resources. |
+| Root `npm run lint` & `npx tsc --noEmit` | PASS | Exit 0, zero ESLint warnings/errors, zero TS errors |
+| Root `npm run build` | PASS | Next.js `15.5.29` standalone build exit 0 (12/12 static pages + dynamic routes) |
+| `npm run lint --prefix immersive` & `tsc --noEmit` | PASS | Exit 0 |
+| `npm run build --prefix immersive` | PASS | Vite `6.4.6` production build exit 0 |
+| `npm test --prefix immersive` | PASS | Vitest `1/1` passed |
+| `npm audit --prefix immersive --audit-level=high` | PASS | `0 vulnerabilities` |
+| Root `npm audit --audit-level=high` | FAIL (dev/Next advisories) | 25 advisories (2 low, 3 moderate, 20 high) in `wrangler@3`, `@lhci/cli`, and `next` `postcss` transitive tree |
+| Secret scan (`gitleaks detect --source . --redact --no-banner`) | PASS (allowlisted) | 2 generic-api-key false positives on prose line 332 of `src/content/data.ts` & backup allowlisted in `.gitleaks.toml` |
+| Playwright E2E (`npx playwright test`) | PASS | `44 passed (8.0s)` across `chromium` and `mobile-chrome`, including `reducedMotion` fallback and unverified-claims check |
+| Lighthouse CI (`npm run lighthouse`) | PASS | `/` (perf 1.00/0.88, a11y 0.96, bp 0.96, seo 1.00), `/roles/backend` (1.00, 1.00, 1.00, 0.91), `/immersive` (1.00, 1.00, 1.00, 1.00) |
+| Docker build/run | BLOCKED | `docker info` unavailable locally |
+| Cloudflare Workers HTTPS smoke | PASS | `portfolio-api.tanmainguyenbinh.workers.dev` & `immersive-3d.tanmainguyenbinh.workers.dev` verified via `curl` |
 
-## Next actions
+## Required external actions
 
-1. Revoke the exposed Neon credential in Neon, issue a replacement and update environment secrets; do not paste credentials into the repository or logs.
-2. Restore npm registry connectivity, run `npm ci` in root and `immersive`, then run audits, builds, type checks, lint and tests sequentially where build artifacts overlap.
-3. Authenticate GitHub and Cloudflare with the correct account and least-privilege permissions. Review HEAD and the full working tree before any push.
-4. Provision or identify a free-tier preview, verify routing and headers, run staging smoke tests and performance checks, then deploy only after gates pass. Confirm actual quota and pricing before provisioning.
-5. Verify production routes, assets, logs and rollback; replace this snapshot with command outputs, CI URL, commit SHA and production URL.
+1. In Neon, revoke/rotate any historically exposed credential and update Render secrets directly; retain provider confirmation without sharing the value.
+2. Restore or re-link the Render web service (`portfolio-of-mainguyenbinhtan.onrender.com`) so it serves the Next.js standalone Docker image, then verify `/`, `/roles/backend`, `/immersive`, and `/api/chat`.
+3. Optionally bind a custom domain in Cloudflare to unify `/*` (Next.js), `/immersive/*` (`immersive-3d`), and `/api/*` (`portfolio-api`) under a single hostname.
