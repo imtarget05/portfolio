@@ -9,4 +9,9 @@ export {
   portfolioServerlessArchitecture,
 } from './portfolio';
 
-export type { ArchitectureDiagram, ArchitectureStatus } from './types';
+export { ArchitectureExplorer } from './ArchitectureExplorer';
+export { ArchitectureDiagram } from './ArchitectureDiagram';
+export { ArchitectureLegend } from './ArchitectureLegend';
+export { ArchitectureEvidence } from './ArchitectureEvidence';
+
+export type { ArchitectureStatus, ArchitectureNode, ArchitectureEdge } from './types';

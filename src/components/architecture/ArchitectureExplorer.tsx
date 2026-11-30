@@ -2,15 +2,11 @@
 
 import { useState } from 'react';
 import { useLang } from '@/components/LanguageProvider';
-import {
-  ArchitectureDiagram,
-  ArchitectureLegend,
-  ArchitectureEvidence,
-  ArchitectureStatus,
-  ArchitectureDiagram as DiagramType,
-} from './types';
-import { ArchitectureLegend as Legend } from './ArchitectureLegend';
-import { ArchitectureEvidence as Evidence } from './ArchitectureEvidence';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
+import { ArchitectureLegend } from './ArchitectureLegend';
+import { ArchitectureEvidence } from './ArchitectureEvidence';
+import { ArchitectureStatus } from './types';
+import type { ArchitectureDiagram as DiagramType } from './types';
 import { Layers, Server, Activity, Code, Monitor, Maximize2, ExternalLink } from 'lucide-react';
 
 const DIAGRAM_TYPES = [
@@ -124,7 +120,7 @@ export function ArchitectureExplorer({ diagrams, className }: ArchitectureExplor
           </div>
 
           {/* Evidence */}
-          <Evidence
+          <ArchitectureEvidence
             status={diagram.status}
             evidenceUrl={diagram.evidenceUrl}
           />
@@ -132,7 +128,7 @@ export function ArchitectureExplorer({ diagrams, className }: ArchitectureExplor
       </div>
 
       {/* Legend */}
-      <Legend />
+      <ArchitectureLegend />
     </div>
   );
 }

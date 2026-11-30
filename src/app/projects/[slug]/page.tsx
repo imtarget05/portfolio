@@ -81,7 +81,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
               {PROJECT_ARCHITECTURES[project.id] ? (
                 <ArchitectureExplorer diagrams={{ [project.id]: PROJECT_ARCHITECTURES[project.id] }} className="mb-4" />
               ) : (
-                <MermaidDiagram diagram={project.mermaid} className="h-[400px]" />
+                <MermaidDiagram diagram={project.mermaid ?? ''} className="h-[400px]" />
               )}
             </div>
 

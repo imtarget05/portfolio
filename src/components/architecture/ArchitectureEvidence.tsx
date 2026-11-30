@@ -1,7 +1,7 @@
 'use client';
 
 import { useLang } from '@/components/LanguageProvider';
-import { ShieldCheck, GitHub, ExternalLink, Clock, Database } from 'lucide-react';
+import { ShieldCheck, Github, ExternalLink, Clock, Database } from 'lucide-react';
 import { STATUS_LABELS, ArchitectureStatus } from './types';
 
 interface ArchitectureEvidenceProps {
