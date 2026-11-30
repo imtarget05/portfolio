@@ -1,11 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import {
   ArchitectureNode,
   ArchitectureEdge,
   NODE_TYPE_STYLES,
-  NODE_ICONS,
 } from './types';
 
 const NODE_ICON_COMPONENTS: Record<string, React.ReactNode> = {
@@ -25,8 +24,9 @@ interface ArchitectureDiagramProps {
   width?: number;
   height?: number;
   highlightPath?: string[];
-  onNodeClick?: (nodeId: string) => void;
+  onNodeClick?: (nodeId: string, node: ArchitectureNode) => void;
   className?: string;
+  diagramTitle?: string;
 }
 
 export function ArchitectureDiagram({
@@ -37,30 +37,88 @@ export function ArchitectureDiagram({
   highlightPath,
   onNodeClick,
   className,
+  diagramTitle,
 }: ArchitectureDiagramProps) {
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
+  const [isPanning, setIsPanning] = useState(false);
+  const [selectedNode, setSelectedNode] = useState<ArchitectureNode | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [lastPoint, setLastPoint] = useState({ x: 0, y: 0 });
 
-  const wheelHandler = (e: WheelEvent) => {
+  const wheelHandler = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
     e.preventDefault();
     const delta = -e.deltaY * 0.001;
     const newZoom = Math.min(Math.max(0.5, zoom + delta), 2);
     setZoom(newZoom);
-  };
+  }, [zoom]);
+
+  const mouseDownHandler = useCallback((e: React.MouseEvent) => {
+    if (e.button !== 1) return; // middle click to pan
+    setIsPanning(true);
+    setLastPoint({ x: e.clientX, y: e.clientY });
+  }, []);
+
+  const mouseMoveHandler = useCallback((e: React.MouseEvent) => {
+    if (!isPanning) return;
+    const dx = e.clientX - lastPoint.x;
+    const dy = e.clientY - lastPoint.y;
+    setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+    setLastPoint({ x: e.clientX, y: e.clientY });
+  }, [isPanning, lastPoint]);
+
+  const mouseUpHandler = useCallback(() => {
+    setIsPanning(false);
+  }, []);
+
+  const downloadSVG = useCallback(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const svgData = svg.outerHTML;
+    const blob = new Blob([svgData], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${diagramTitle || 'architecture'}-diagram.svg`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, [diagramTitle]);
+
+  const toggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }, []);
 
   return (
     <div
-      className={`relative w-full h-[500px] bg-white border border-border rounded-xl overflow-hidden ${className ?? ''}`}
+      className={`relative w-full bg-white border border-border rounded-xl overflow-hidden ${className ?? ''}`}
+      onMouseDown={mouseDownHandler}
+      onMouseMove={mouseMoveHandler}
+      onMouseUp={mouseUpHandler}
+      onMouseLeave={mouseUpHandler}
       onWheel={wheelHandler}
     >
       <svg
+        ref={svgRef}
         width={width}
         height={height}
         className="absolute inset-0"
-        style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: '0 0' }}
+        style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: '0 0', cursor: isPanning ? 'grabbing' : 'default' }}
       >
+        {/* Edge marker definitions */}
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
+          </marker>
+        </defs>
+
         {/* Edges */}
-        {edges.map((edge) => {
+        {edges.map((edge, idx) => {
           const fromNode = nodes.find((n) => n.id === edge.from);
           const toNode = nodes.find((n) => n.id === edge.to);
           if (!fromNode || !toNode) return null;
@@ -77,7 +135,7 @@ export function ArchitectureDiagram({
           const midY = (fromNode.y + toNode.y) / 2;
 
           return (
-            <g key={edge.id || `${edge.from}-${edge.to}`}>
+            <g key={`edge-${idx}`}>
               <path
                 d={`M${fromNode.x},${fromNode.y} L${toNode.x},${toNode.y}`}
                 stroke={stroke}
@@ -114,22 +172,21 @@ export function ArchitectureDiagram({
           );
         })}
 
-        <defs>
-          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
-          </marker>
-        </defs>
-
         {/* Nodes */}
         {nodes.map((node) => {
           const isHighlighted = highlightPath ? highlightPath.includes(node.id) : false;
+          const isSelected = selectedNode?.id === node.id;
           const style = NODE_TYPE_STYLES[node.type];
           const icon = NODE_ICON_COMPONENTS[node.type];
+          const strokeColor = style.split(',')[1].replace('stroke:', '').trim();
 
           return (
             <g
               key={node.id}
-              onClick={() => onNodeClick?.(node.id)}
+              onClick={() => {
+                setSelectedNode(isSelected ? null : node);
+                onNodeClick?.(node.id, node);
+              }}
               style={{ cursor: onNodeClick ? 'pointer' : 'default' }}
             >
               <rect
@@ -139,8 +196,8 @@ export function ArchitectureDiagram({
                 height={node.height ?? 40}
                 rx="6"
                 fill="#ffffff"
-                stroke={isHighlighted ? '#a14731' : style.split(',')[1].replace('stroke:', '').trim()}
-                strokeWidth={isHighlighted ? 3 : 2}
+                stroke={isSelected ? '#a14731' : isHighlighted ? '#a14731' : strokeColor}
+                strokeWidth={isSelected || isHighlighted ? 3 : 2}
               />
               <text
                 x={node.x}
@@ -169,22 +226,52 @@ export function ArchitectureDiagram({
         })}
       </svg>
 
-      {/* Zoom controls */}
-      <div className="absolute bottom-4 right-4 flex flex-col gap-1 bg-white p-1 rounded border border-border shadow-sm">
-        <button
-          onClick={() => setZoom((z) => Math.min(2, z + 0.1))}
-          className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-          title="Zoom in"
-        >
-          +
-        </button>
-        <button
-          onClick={() => setZoom((z) => Math.max(0.5, z - 0.1))}
-          className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-          title="Zoom out"
-        >
-          −
-        </button>
+      {/* Controls overlay */}
+      <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
+        <div className="flex gap-1 bg-white p-1 rounded-lg border border-border shadow-sm">
+          <button
+            onClick={() => setZoom((z) => Math.min(2, z + 0.1))}
+            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
+            title="Zoom in"
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+          <button
+            onClick={() => setZoom((z) => Math.max(0.5, z - 0.1))}
+            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
+            title="Zoom out"
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+          <button
+            onClick={downloadSVG}
+            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
+            title="Download SVG"
+            aria-label="Download SVG"
+          >
+            ↓
+          </button>
+          <button
+            onClick={toggleFullscreen}
+            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
+            title={document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'}
+            aria-label={document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'}
+          >
+            ⛶
+          </button>
+        </div>
+
+        {selectedNode && (
+          <div className="bg-card border border-border rounded-lg p-4 shadow-lg w-64">
+            <h4 className="text-sm font-bold text-foreground mb-1">{selectedNode.label}</h4>
+            <p className="text-xs text-muted-foreground mb-2">{selectedNode.tech}</p>
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded border border-border/60 bg-background">
+              {selectedNode.type}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
