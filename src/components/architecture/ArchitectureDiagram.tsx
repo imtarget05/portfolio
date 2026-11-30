@@ -259,8 +259,8 @@ export function ArchitectureDiagram({
           <button
             onClick={toggleFullscreen}
             className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-            title={document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'}
-            aria-label={document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'}
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
           >
             ⛶
           </button>
