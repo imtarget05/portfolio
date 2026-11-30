@@ -43,6 +43,7 @@ export function ArchitectureDiagram({
   const [zoom, setZoom] = useState(1);
   const [isPanning, setIsPanning] = useState(false);
   const [selectedNode, setSelectedNode] = useState<ArchitectureNode | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const [lastPoint, setLastPoint] = useState({ x: 0, y: 0 });
 
@@ -89,8 +90,10 @@ export function ArchitectureDiagram({
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen?.();
+      setIsFullscreen(true);
     } else {
       document.exitFullscreen?.();
+      setIsFullscreen(false);
     }
   }, []);
 
