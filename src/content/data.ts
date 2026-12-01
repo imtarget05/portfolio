@@ -12,7 +12,7 @@ export const techStack = {
     },
     {
       name: { en: 'Cloud & DevOps', vi: 'Cloud & DevOps' },
-      items: ['Azure', 'AKS', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Argo CD', 'GitHub Actions', 'Azure Monitor'],
+      items: ['Azure', 'AWS', 'OpenStack', 'AKS', 'Docker', 'Kubernetes', 'Terraform', 'Argo CD', 'GitHub Actions', 'Azure Monitor'],
     },
     {
       name: { en: 'AI & Data', vi: 'AI & Dữ liệu' },

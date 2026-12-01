@@ -17,14 +17,17 @@
     "start:standalone": "node .next/standalone/server.js"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@react-three/drei": "^9.90.0",
     "@react-three/fiber": "^8.15.0",
     "clsx": "^2.1.1",
+    "d3-interpolate": "^3.0.2",
     "framer-motion": "^11.0.0",
     "gsap": "^3.15.1",
+    "language-subtag-registry": "^0.4.2",
     "lucide-react": "^0.400.0",
     "mermaid": "^12.4.0",
+    "motion-dom": "^14.14.0",
     "next": "15.5.29",
     "next-themes": "^0.3.0",
     "react": "^18.2.0",

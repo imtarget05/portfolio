@@ -51,7 +51,7 @@ export function Hero3D() {
     const delay = Math.random() * 10;
     const duration = 10 + Math.random() * 15;
     return (
-      <motion.div
+      <div
         key={i}
         className="particle"
         style={{
@@ -77,14 +77,14 @@ export function Hero3D() {
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <motion.div
             className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full blur-[100px]"
-            style={{ backgroundColor: 'rgb(var(--glow-c1) / 0.15)', opacity: reducedMotion ? 1 : 0 }}
+            style={{ background: 'rgb(var(--glow-c1) / 0.15)', opacity: reducedMotion ? 1 : 0 } as any}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2 }}
           />
           <motion.div
             className="absolute bottom-0 right-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full blur-[90px]"
-            style={{ backgroundColor: 'rgb(var(--glow-c2) / 0.12)', opacity: reducedMotion ? 1 : 0 }}
+            style={{ background: 'rgb(var(--glow-c2) / 0.12)', opacity: reducedMotion ? 1 : 0 } as any}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.4, delay: 0.4 }}

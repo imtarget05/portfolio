@@ -4,6 +4,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ExternalLink, Github, Layers, ShieldAlert, Code2, Activity, Database, ArrowUpRight } from 'lucide-react';
 import { MermaidDiagram } from '@/components/MermaidDiagram';
+import { ArchitectureExplorer } from '@/components/architecture';
+import { flashsaleArchitecture, aksSreArchitecture, quanlykhoArchitecture, incidentiqArchitecture } from '@/components/architecture';
+
+const PROJECT_ARCHITECTURES: Record<string, any> = {
+  flashsale: flashsaleArchitecture,
+  'aks-sre': aksSreArchitecture,
+  quanlykho: quanlykhoArchitecture,
+  incidentiq: incidentiqArchitecture,
+};
 
 export const metadata = {
   title: 'Project Case Study',
@@ -70,12 +79,10 @@ export default async function ProjectDetail({ params }: ProjectDetailProps) {
                 <Layers size={18} className="text-muted-foreground" />
                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{lang === 'en' ? '03 — ARCHITECTURE' : '03 — KIẾN TRÚC'}</span>
               </div>
-              {project.mermaid ? (
-                <MermaidDiagram diagram={project.mermaid} className="h-[400px]" />
+              {PROJECT_ARCHITECTURES[project.id] ? (
+                <ArchitectureExplorer diagrams={{ [project.id]: PROJECT_ARCHITECTURES[project.id] }} className="mb-4" />
               ) : (
-                <div className="bg-secondary rounded-lg p-4 font-mono text-xs text-muted-foreground overflow-x-auto">
-                  {project.architecture}
-                </div>
+                <MermaidDiagram diagram={project.mermaid ?? ''} className="h-[400px]" />
               )}
             </div>
 

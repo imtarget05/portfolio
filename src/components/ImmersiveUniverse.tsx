@@ -76,7 +76,7 @@ export function ImmersiveUniverse() {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSelected(selected === node.id ? null : node.id)}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer group"
-                style={{ transform: `translate(${x}px, ${y}px)` }}
+                style={{ x, y }}
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0.5 }}
