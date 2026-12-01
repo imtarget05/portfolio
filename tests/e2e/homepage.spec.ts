@@ -57,6 +57,12 @@ test('homepage does not display unverified numeric claims', async ({ page }) => 
   await expect(page.locator('#stats')).not.toContainText('1,460+');
 });
 
+test('contact form is accessible alongside mailto link', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('form', { name: /Contact form|Biểu mẫu liên hệ/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Send via Edge API|Gửi qua Edge API/i })).toBeVisible();
+});
+
 test('skills page loads', async ({ page }) => {
   await page.goto('/skills');
   await expect(page.getByRole('heading', { name: /Skills & Capabilities|Kỹ năng & Khả năng/i })).toBeVisible();

@@ -15,7 +15,7 @@ The source contains a Next.js App Router application with server route handlers 
 - Keep Vite Immersive and the Worker as separately configured services; do not imply that `/immersive`, `/api/*`, DNS, WAF, TLS policy or edge routing are live until runtime evidence exists.
 - Make CI installation reproducible, run security checks and browser tests, and make Lighthouse thresholds blocking on a live local server.
 - Production deployment remains manual and gated on an accessible Render preview, credentials, passed quality checks, and a reviewed promotion.
-- Contact remains `mailto:` for this MVP; no contact submission API or rate limiting is claimed.
+- Contact uses an edge-validated `POST /api/contact` endpoint on `portfolio-api` (with per-isolate rate limiting and optional `CONTACT_WEBHOOK_URL` forwarding) alongside the `mailto:` fallback. Global distributed rate limiting (KV/Durable Objects) and email provider delivery remain optional post-MVP.
 - Do not claim Neon revocation without provider-side proof. Do not print or commit credentials.
 
 ## Consequences

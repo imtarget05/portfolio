@@ -183,7 +183,7 @@ export function ImmersiveContent() {
           </div>
           <div className="lg:w-1/2 space-y-6">
             <div className="bg-card border border-border rounded-xl p-6">
-              <h2 className="text-lg font-bold text-foreground mb-4">{lang === 'en' ? 'FlashSale Backend' : 'FlashSale Backend'}</h2>
+              <h2 className="text-lg font-bold text-foreground mb-4">FlashSale Backend</h2>
               <p className="text-sm text-muted-foreground mb-4">{lang === 'en' ? 'Concurrent transaction processing with Redis atomic inventory, PostgreSQL outbox, RabbitMQ event relay.' : 'Xử lý giao dịch đồng thời với tồn kho nguyên tử Redis, outbox PostgreSQL, 중계 sự kiện RabbitMQ.'}</p>
               <div className="flex gap-2">
                 <span className="px-2 py-1 rounded border border-border/60 bg-background text-xs">Java</span>
@@ -194,7 +194,7 @@ export function ImmersiveContent() {
               </div>
             </div>
             <div className="bg-card border border-border rounded-xl p-6">
-              <h2 className="text-lg font-bold text-foreground mb-4">{lang === 'en' ? 'AKS SRE Platform' : 'AKS SRE Platform'}</h2>
+              <h2 className="text-lg font-bold text-foreground mb-4">AKS SRE Platform</h2>
               <p className="text-sm text-muted-foreground mb-4">{lang === 'en' ? 'Infrastructure as Code with Terraform, Argo CD GitOps, OpenTelemetry observability on Azure AKS.' : 'Hạ tầng dưới dạng mã với Terraform, Argo CD GitOps, quan sát OpenTelemetry trên Azure AKS.'}</p>
               <div className="flex gap-2">
                 <span className="px-2 py-1 rounded border border-border/60 bg-background text-xs">Kubernetes</span>

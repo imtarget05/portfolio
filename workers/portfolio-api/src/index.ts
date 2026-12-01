@@ -13,17 +13,36 @@ type RoleKey = 'backend' | 'devops' | 'ai' | 'network' | 'bank' | 'erp';
 interface Env {
   CLOUDFLARE_ACCOUNT_ID?: string;
   CLOUDFLARE_API_TOKEN?: string;
+  CONTACT_WEBHOOK_URL?: string;
 }
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Content-Type': 'application/json',
 };
 
-function json(data: unknown, status = 200): Response {
-  return new Response(JSON.stringify(data), { status, headers: corsHeaders });
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 5;
+const rateLimitStore = new Map<string, number[]>();
+
+function checkRateLimit(clientKey: string): { allowed: boolean; remaining: number; retryAfterSec: number } {
+  const now = Date.now();
+  const timestamps = (rateLimitStore.get(clientKey) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    const oldest = timestamps[0];
+    const retryAfterSec = Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - oldest)) / 1000));
+    rateLimitStore.set(clientKey, timestamps);
+    return { allowed: false, remaining: 0, retryAfterSec };
+  }
+  timestamps.push(now);
+  rateLimitStore.set(clientKey, timestamps);
+  return { allowed: true, remaining: RATE_LIMIT_MAX - timestamps.length, retryAfterSec: 0 };
+}
+
+function json(data: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, ...extraHeaders } });
 }
 
 function notFound(message = 'Not found'): Response {
@@ -42,6 +61,76 @@ export default {
 
     if (method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (path === '/api/contact') {
+      if (method !== 'POST') {
+        return methodNotAllowed();
+      }
+      const clientIp =
+        request.headers.get('CF-Connecting-IP') ||
+        request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+        'unknown';
+      const rl = checkRateLimit(clientIp);
+      const rlHeaders = {
+        'X-RateLimit-Limit': String(RATE_LIMIT_MAX),
+        'X-RateLimit-Remaining': String(rl.remaining),
+      };
+      if (!rl.allowed) {
+        return json(
+          { error: 'Too many requests. Please try again later.' },
+          429,
+          { ...rlHeaders, 'Retry-After': String(rl.retryAfterSec) }
+        );
+      }
+
+      let body: Record<string, unknown>;
+      try {
+        body = (await request.json()) as Record<string, unknown>;
+      } catch {
+        return json({ error: 'Invalid JSON payload' }, 400, rlHeaders);
+      }
+
+      const name = typeof body.name === 'string' ? body.name.trim() : '';
+      const email = typeof body.email === 'string' ? body.email.trim() : '';
+      const message = typeof body.message === 'string' ? body.message.trim() : '';
+      const errors: Record<string, string> = {};
+
+      if (name.length < 2 || name.length > 100) {
+        errors.name = 'Name must be between 2 and 100 characters.';
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        errors.email = 'A valid email address is required.';
+      }
+      if (message.length < 10 || message.length > 2000) {
+        errors.message = 'Message must be between 10 and 2000 characters.';
+      }
+
+      if (Object.keys(errors).length > 0) {
+        return json({ error: 'Validation failed', fields: errors }, 400, rlHeaders);
+      }
+
+      if (env.CONTACT_WEBHOOK_URL) {
+        const webhookRes = await fetch(env.CONTACT_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message, receivedAt: new Date().toISOString() }),
+        });
+        if (!webhookRes.ok) {
+          return json({ error: 'Upstream contact delivery failed' }, 502, rlHeaders);
+        }
+        return json({ ok: true, status: 'delivered' }, 200, rlHeaders);
+      }
+
+      return json(
+        {
+          ok: true,
+          status: 'accepted',
+          note: 'Validated and rate-limited at Cloudflare Edge. Configure CONTACT_WEBHOOK_URL for automated forwarding or use mailto fallback.',
+        },
+        202,
+        rlHeaders
+      );
     }
 
     if (method !== 'GET') {

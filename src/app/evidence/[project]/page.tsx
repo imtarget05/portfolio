@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Verified engineering evidence and limitations',
 };
 
-export default async function EvidencePage({ params }: { params: Promise<{ project: string }> }) {
+export default async function EvidencePage({ params }: Readonly<{ params: Promise<{ project: string }> }>) {
   const { project: projectId } = await params;
   const lang = 'en';
 
