@@ -1,22 +1,8 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
-import {
-  ArchitectureNode,
-  ArchitectureEdge,
-  NODE_TYPE_STYLES,
-} from './types';
-
-const NODE_ICON_COMPONENTS: Record<string, React.ReactNode> = {
-  client: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>,
-  service: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>,
-  store: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12s4-8 10-8 10 8 10 8"/><path d="M2 12v4s4 8 10 8 10-8 10-8V12"/></svg>,
-  bus: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="22" y1="12" x2="2" y2="12"/><path d="M4.5 12.5l1.5 1.5"/><path d="M19.5 12.5l-1.5 1.5"/></svg>,
-  infra: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="2"/><line x1="15" y1="22" x2="15" y2="2"/></svg>,
-  cloud: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3.49 15.89A7 7 0 0 1 8.45 12.5c.52-.94 1.7-1.43 2.67-1.13.97.3 1.56 1.18 1.56 2.08 0 .93-.63 1.74-1.56 2.08-.97.3-2.15-.19-2.67-1.13zm10.02-3.39A7 7 0 0 1 19.55 12.5c-.52-.94-1.7-1.43-2.67-1.13-.97.3-1.56 1.18-1.56 2.08 0 .93.63 1.74 1.56 2.08.97.3 2.15-.19 2.67-1.13z"/></svg>,
-  tool: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-  monitor: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21V19c0-2-2-4-4-4H8c-2 0-4 2-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
-};
+import { useState, useRef, useEffect, useId } from 'react';
+import type { ArchitectureNode, ArchitectureEdge } from './types';
+import { NODE_TYPE_STYLES } from './types';
 
 interface ArchitectureDiagramProps {
   nodes: ArchitectureNode[];
@@ -29,253 +15,172 @@ interface ArchitectureDiagramProps {
   diagramTitle?: string;
 }
 
-export function ArchitectureDiagram({
-  nodes,
-  edges,
-  width = 800,
-  height = 500,
-  highlightPath,
-  onNodeClick,
-  className,
-  diagramTitle,
-}: ArchitectureDiagramProps) {
+// Include labels in each node's footprint, then clip connectors to that footprint.
+function nodeSize(node: ArchitectureNode) {
+  return {
+    width: node.width ?? Math.max(160, node.label.length * 6.5 + 24, node.tech.length * 5.2 + 24),
+    height: node.height ?? 60,
+  };
+}
+
+function boundary(node: ArchitectureNode, toward: ArchitectureNode) {
+  const dx = toward.x - node.x;
+  const dy = toward.y - node.y;
+  const size = nodeSize(node);
+  const scale = 1 / Math.max(Math.abs(dx) / (size.width / 2), Math.abs(dy) / (size.height / 2), 1);
+  return { x: node.x + dx * scale, y: node.y + dy * scale };
+}
+
+export function ArchitectureDiagram({ nodes, edges, width = 800, height = 500, highlightPath, onNodeClick, className, diagramTitle = 'Architecture' }: ArchitectureDiagramProps) {
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [isPanning, setIsPanning] = useState(false);
   const [selectedNode, setSelectedNode] = useState<ArchitectureNode | null>(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const [lastPoint, setLastPoint] = useState({ x: 0, y: 0 });
+  const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const markerId = `arrow-${useId().replace(/:/g, '')}`;
+  const titleId = `${markerId}-title`;
+  const padding = 56;
+  const minX = nodes.length ? Math.min(...nodes.map((n) => n.x - nodeSize(n).width / 2)) - padding : 0;
+  const minY = nodes.length ? Math.min(...nodes.map((n) => n.y - nodeSize(n).height / 2)) - padding : 0;
+  const viewWidth = nodes.length ? Math.max(...nodes.map((n) => n.x + nodeSize(n).width / 2)) + padding - minX : width;
+  const viewHeight = nodes.length ? Math.max(...nodes.map((n) => n.y + nodeSize(n).height / 2)) + padding - minY : height;
+  const cx = minX + viewWidth / 2;
+  const cy = minY + viewHeight / 2;
 
-  const wheelHandler = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const delta = -e.deltaY * 0.001;
-    const newZoom = Math.min(Math.max(0.5, zoom + delta), 2);
-    setZoom(newZoom);
-  }, [zoom]);
-
-  const mouseDownHandler = useCallback((e: React.MouseEvent) => {
-    if (e.button !== 1) return; // middle click to pan
-    setIsPanning(true);
-    setLastPoint({ x: e.clientX, y: e.clientY });
+  useEffect(() => {
+    const handleChange = () => setExpanded(document.fullscreenElement === containerRef.current);
+    document.addEventListener('fullscreenchange', handleChange);
+    return () => document.removeEventListener('fullscreenchange', handleChange);
   }, []);
 
-  const mouseMoveHandler = useCallback((e: React.MouseEvent) => {
-    if (!isPanning) return;
-    const dx = e.clientX - lastPoint.x;
-    const dy = e.clientY - lastPoint.y;
-    setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
-    setLastPoint({ x: e.clientX, y: e.clientY });
-  }, [isPanning, lastPoint]);
+  useEffect(() => {
+    if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    fullscreenButtonRef.current?.focus();
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [expanded]);
 
-  const mouseUpHandler = useCallback(() => {
-    setIsPanning(false);
-  }, []);
+  function reset() { setPan({ x: 0, y: 0 }); setZoom(1); }
+  function changeZoom(delta: number) { setZoom((value) => Math.min(6, Math.max(0.5, Math.round((value + delta) * 10) / 10))); }
 
-  const downloadSVG = useCallback(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const svgData = svg.outerHTML;
-    const blob = new Blob([svgData], { type: 'image/svg+xml' });
-    const url = URL.createObjectURL(blob);
+  async function toggleFullscreen() {
+    if (expanded) {
+      if (document.fullscreenElement === containerRef.current) await document.exitFullscreen();
+      setExpanded(false);
+    } else {
+      // A fixed overlay also provides an expanded viewer on browsers without Fullscreen API.
+      setExpanded(true);
+      try { await containerRef.current?.requestFullscreen?.(); } catch { /* Keep the expanded overlay. */ }
+    }
+    fullscreenButtonRef.current?.focus();
+  }
+
+  function downloadSVG() {
+    if (!svgRef.current) return;
+    const clone = svgRef.current.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', String(Math.ceil(viewWidth)));
+    clone.setAttribute('height', String(Math.ceil(viewHeight)));
+    clone.querySelector('[data-viewport]')?.removeAttribute('transform');
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${diagramTitle || 'architecture'}-diagram.svg`;
-    document.body.appendChild(link);
+    link.download = `${diagramTitle.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-diagram.svg`;
     link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  }, [diagramTitle]);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
-  const toggleFullscreen = useCallback(() => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.();
-      setIsFullscreen(true);
-    } else {
-      document.exitFullscreen?.();
-      setIsFullscreen(false);
-    }
-  }, []);
+  function selectNode(node: ArchitectureNode) {
+    setSelectedNode((selected) => selected?.id === node.id ? null : node);
+    onNodeClick?.(node.id, node);
+  }
 
   return (
-    <div
-      className={`relative w-full bg-white border border-border rounded-xl overflow-hidden ${className ?? ''}`}
-      onMouseDown={mouseDownHandler}
-      onMouseMove={mouseMoveHandler}
-      onMouseUp={mouseUpHandler}
-      onMouseLeave={mouseUpHandler}
-      onWheel={wheelHandler}
-    >
-      <svg
-        ref={svgRef}
-        width={width}
-        height={height}
-        className="absolute inset-0"
-        style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: '0 0', cursor: isPanning ? 'grabbing' : 'default' }}
-      >
-        {/* Edge marker definitions */}
-        <defs>
-          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
-          </marker>
-        </defs>
-
-        {/* Edges */}
-        {edges.map((edge, idx) => {
-          const fromNode = nodes.find((n) => n.id === edge.from);
-          const toNode = nodes.find((n) => n.id === edge.to);
-          if (!fromNode || !toNode) return null;
-
-          const isHighlighted = highlightPath
-            ? highlightPath.includes(edge.from) && highlightPath.includes(edge.to)
-            : false;
-
-          const stroke = isHighlighted ? '#a14731' : '#9ca3af';
-          const strokeWidth = isHighlighted ? 3 : 1.5;
-          const opacity = isHighlighted ? 1 : 0.5;
-
-          const midX = (fromNode.x + toNode.x) / 2;
-          const midY = (fromNode.y + toNode.y) / 2;
-
-          return (
-            <g key={`edge-${idx}`}>
-              <path
-                d={`M${fromNode.x},${fromNode.y} L${toNode.x},${toNode.y}`}
-                stroke={stroke}
-                strokeWidth={strokeWidth}
-                fill="none"
-                strokeDasharray={isHighlighted ? '' : '4,2'}
-                marker-end="url(#arrowhead)"
-                opacity={opacity}
-              />
-              {edge.label && edge.numbered && (
-                <text
-                  x={midX}
-                  y={midY - 8}
-                  fontSize="11"
-                  fill={isHighlighted ? '#a14731' : '#6b7280'}
-                  fontWeight="bold"
-                  textAnchor="middle"
-                >
-                  {edge.numbered}
-                </text>
-              )}
-              {edge.label && !edge.numbered && (
-                <text
-                  x={midX}
-                  y={midY - 8}
-                  fontSize="10"
-                  fill="#6b7280"
-                  textAnchor="middle"
-                >
-                  {edge.label}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {/* Nodes */}
-        {nodes.map((node) => {
-          const isHighlighted = highlightPath ? highlightPath.includes(node.id) : false;
-          const isSelected = selectedNode?.id === node.id;
-          const style = NODE_TYPE_STYLES[node.type];
-          const icon = NODE_ICON_COMPONENTS[node.type];
-          const strokeColor = style.split(',')[1].replace('stroke:', '').trim();
-
-          return (
-            <g
-              key={node.id}
-              onClick={() => {
-                setSelectedNode(isSelected ? null : node);
-                onNodeClick?.(node.id, node);
-              }}
-              style={{ cursor: onNodeClick ? 'pointer' : 'default' }}
-            >
-              <rect
-                x={node.x - (node.width ?? 100) / 2}
-                y={node.y - (node.height ?? 40) / 2}
-                width={node.width ?? 100}
-                height={node.height ?? 40}
-                rx="6"
-                fill="#ffffff"
-                stroke={isSelected ? '#a14731' : isHighlighted ? '#a14731' : strokeColor}
-                strokeWidth={isSelected || isHighlighted ? 3 : 2}
-              />
-              <text
-                x={node.x}
-                y={node.y - 8}
-                fontSize="11"
-                fontWeight="600"
-                fill="#1b2020"
-                textAnchor="middle"
-              >
-                {node.label}
-              </text>
-              <text
-                x={node.x}
-                y={node.y + 8}
-                fontSize="9"
-                fill="#6b7280"
-                textAnchor="middle"
-              >
-                {node.tech}
-              </text>
-              {icon && (
-                <g transform={`translate(${node.x - 7}, ${node.y + 14})`}>{icon}</g>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-
-      {/* Controls overlay */}
-      <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
-        <div className="flex gap-1 bg-white p-1 rounded-lg border border-border shadow-sm">
-          <button
-            onClick={() => setZoom((z) => Math.min(2, z + 0.1))}
-            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-            title="Zoom in"
-            aria-label="Zoom in"
-          >
-            +
-          </button>
-          <button
-            onClick={() => setZoom((z) => Math.max(0.5, z - 0.1))}
-            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-            title="Zoom out"
-            aria-label="Zoom out"
-          >
-            −
-          </button>
-          <button
-            onClick={downloadSVG}
-            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-            title="Download SVG"
-            aria-label="Download SVG"
-          >
-            ↓
-          </button>
-          <button
-            onClick={toggleFullscreen}
-            className="w-8 h-8 flex items-center justify-center hover:bg-gray-50 rounded"
-            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-          >
-            ⛶
-          </button>
+    <div ref={containerRef} role={expanded ? 'dialog' : 'region'} aria-modal={expanded || undefined} aria-label={`${diagramTitle} viewer`}
+      className={`${expanded ? 'fixed inset-0 z-[100] rounded-none' : 'relative w-full rounded-xl'} min-w-0 bg-white text-gray-900 border border-border overflow-hidden ${className ?? ''}`}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && expanded) { event.preventDefault(); void toggleFullscreen(); }
+        if (event.key === 'Tab' && expanded) {
+          const controls = containerRef.current?.querySelectorAll<HTMLElement>('button, [tabindex="0"]');
+          if (!controls?.length) return;
+          const first = controls[0], last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      }}>
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-white px-3 py-2">
+        <span className="text-xs font-medium text-gray-600">Drag to pan · + / − to zoom</span>
+        <div className="flex flex-wrap items-center gap-1">
+          <button onClick={() => changeZoom(0.1)} aria-label="Zoom in" className="w-9 h-9 rounded hover:bg-gray-100 focus-visible:outline focus-visible:outline-2">+</button>
+          <output role="status" aria-label="Diagram zoom" className="w-12 text-center text-xs tabular-nums">{Math.round(zoom * 100)}%</output>
+          <button onClick={() => changeZoom(-0.1)} aria-label="Zoom out" className="w-9 h-9 rounded hover:bg-gray-100 focus-visible:outline focus-visible:outline-2">−</button>
+          <button onClick={reset} aria-label="Reset view" className="px-2 h-9 rounded text-xs hover:bg-gray-100 focus-visible:outline focus-visible:outline-2">Reset</button>
+          <button onClick={downloadSVG} aria-label="Download SVG" className="px-2 h-9 rounded text-xs hover:bg-gray-100 focus-visible:outline focus-visible:outline-2">SVG ↓</button>
+          <button ref={fullscreenButtonRef} onClick={() => void toggleFullscreen()} aria-label={expanded ? 'Exit fullscreen' : 'Fullscreen'} className="w-9 h-9 rounded hover:bg-gray-100 focus-visible:outline focus-visible:outline-2">{expanded ? '✕' : '⛶'}</button>
         </div>
-
-        {selectedNode && (
-          <div className="bg-card border border-border rounded-lg p-4 shadow-lg w-64">
-            <h4 className="text-sm font-bold text-foreground mb-1">{selectedNode.label}</h4>
-            <p className="text-xs text-muted-foreground mb-2">{selectedNode.tech}</p>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded border border-border/60 bg-background">
-              {selectedNode.type}
-            </span>
-          </div>
-        )}
       </div>
+      <svg ref={svgRef} role="group" aria-label="Architecture diagram" tabIndex={0} viewBox={`${minX} ${minY} ${viewWidth} ${viewHeight}`} preserveAspectRatio="xMidYMid meet"
+        width={width} height={height} className={`block w-full ${expanded ? 'h-[calc(100%_-_110px)]' : 'h-[420px] md:h-[500px]'} outline-offset-[-3px]`}
+        style={{ touchAction: expanded ? 'none' : 'pan-y', cursor: drag.current ? 'grabbing' : 'grab' }}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          if (['+', '=', '-', '0', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) event.preventDefault();
+          if (event.key === '+' || event.key === '=') changeZoom(0.1);
+          if (event.key === '-') changeZoom(-0.1);
+          if (event.key === '0') reset();
+          if (event.key === 'ArrowLeft') setPan((p) => ({ ...p, x: p.x + 30 }));
+          if (event.key === 'ArrowRight') setPan((p) => ({ ...p, x: p.x - 30 }));
+          if (event.key === 'ArrowUp') setPan((p) => ({ ...p, y: p.y + 30 }));
+          if (event.key === 'ArrowDown') setPan((p) => ({ ...p, y: p.y - 30 }));
+        }}
+        onPointerDown={(event) => {
+          if (event.button !== 0 || (event.target as Element).closest('[data-node-id]')) return;
+          drag.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          if (!drag.current) return;
+          const box = event.currentTarget.getBoundingClientRect();
+          const scale = Math.min(box.width / viewWidth, box.height / viewHeight);
+          const dx = (event.clientX - drag.current.x) / scale, dy = (event.clientY - drag.current.y) / scale;
+          setPan((p) => ({ x: p.x + dx, y: p.y + dy }));
+          drag.current = { x: event.clientX, y: event.clientY };
+        }}
+        onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
+        <title id={titleId}>{diagramTitle}</title>
+        <defs><marker id={markerId} markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b" /></marker></defs>
+        <g data-viewport transform={`translate(${pan.x} ${pan.y}) translate(${cx} ${cy}) scale(${zoom}) translate(${-cx} ${-cy})`}>
+          {edges.map((edge, index) => {
+            const from = nodes.find((n) => n.id === edge.from), to = nodes.find((n) => n.id === edge.to);
+            if (!from || !to) return null;
+            const start = boundary(from, to), end = boundary(to, from);
+            const highlighted = highlightPath?.includes(edge.from) && highlightPath.includes(edge.to);
+            return <g key={`${edge.from}-${edge.to}-${index}`}>
+              <path d={`M${start.x},${start.y} L${end.x},${end.y}`} stroke={highlighted ? '#a14731' : '#64748b'} strokeWidth={highlighted ? 2.5 : 1.5} fill="none" strokeDasharray={edge.type === 'event' ? '5 3' : undefined} markerEnd={`url(#${markerId})`} />
+              {edge.label && <text x={(start.x + end.x) / 2} y={(start.y + end.y) / 2 - 10} fontFamily="Arial, sans-serif" fontSize="10" fill="#475569" stroke="white" strokeWidth="4" paintOrder="stroke" textAnchor="middle">{edge.numbered ? `${edge.numbered}. ` : ''}{edge.label}</text>}
+            </g>;
+          })}
+          {nodes.map((node) => {
+            const size = nodeSize(node);
+            const selected = selectedNode?.id === node.id;
+            const stroke = NODE_TYPE_STYLES[node.type].split(',')[1].replace('stroke:', '').trim();
+            return <g key={node.id} data-node-id={node.id} role="button" tabIndex={0} aria-label={`${node.label}: ${node.tech}`} aria-pressed={selected}
+              onClick={() => selectNode(node)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectNode(node); } }} style={{ cursor: 'pointer' }}>
+              <rect x={node.x - size.width / 2} y={node.y - size.height / 2} width={size.width} height={size.height} rx="8" fill={selected ? '#fff3e8' : '#faf8f4'} stroke={stroke} strokeWidth={selected ? 3 : 1.5} />
+              <text x={node.x} y={node.y - 5} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="600" fill="#1b2020">{node.label}</text>
+              <text x={node.x} y={node.y + 14} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="10" fill="#475569">{node.tech}</text>
+            </g>;
+          })}
+        </g>
+      </svg>
+      {selectedNode && <div role="region" aria-label="Selected component" className="absolute bottom-3 left-3 right-3 rounded-lg border border-gray-200 bg-white p-3 text-sm shadow-sm">
+        <button aria-label="Close component details" onClick={() => setSelectedNode(null)} className="float-right px-2">✕</button>
+        <strong>{selectedNode.label}</strong><p className="text-gray-600">{selectedNode.tech} · {selectedNode.type}</p>
+      </div>}
     </div>
   );
 }

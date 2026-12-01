@@ -1,3 +1,5 @@
+import { LanguageProvider } from '@/components/LanguageProvider';
+import type { ArchitectureDiagram as DiagramType } from '@/components/architecture/types';
 import { Project, projects } from '@/content/data';
 import { projectEvidence } from '@/content/projectEvidence';
 import Link from 'next/link';
@@ -7,7 +9,7 @@ import { MermaidDiagram } from '@/components/MermaidDiagram';
 import { ArchitectureExplorer } from '@/components/architecture';
 import { flashsaleArchitecture, aksSreArchitecture, quanlykhoArchitecture, incidentiqArchitecture } from '@/components/architecture';
 
-const PROJECT_ARCHITECTURES: Record<string, any> = {
+const PROJECT_ARCHITECTURES: Record<string, DiagramType> = {
   flashsale: flashsaleArchitecture,
   'aks-sre': aksSreArchitecture,
   quanlykho: quanlykhoArchitecture,
@@ -29,6 +31,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
   const evidence = projectEvidence[project.id];
 
   return (
+    <LanguageProvider>
     <section id="project-detail" className="section project-detail-section">
       <div className="container-custom">
         <nav className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
@@ -43,7 +46,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
 
         <div className="flex flex-col lg:flex-row gap-12">
           {/* Left: Case study content */}
-          <div className="lg:w-2/3 space-y-8">
+          <div className="lg:w-2/3 min-w-0 space-y-8">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider block mb-1">{project.category.en}</span>
@@ -182,5 +185,6 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
         </div>
       </div>
     </section>
+    </LanguageProvider>
   );
 }

@@ -30,17 +30,17 @@ export const quanlykhoArchitecture: ArchitectureDiagram = {
     en: [
       'Maker-Checker approval workflow with RBAC',
       'Double-entry bookkeeping for financial consistency',
-      'Immutable audit trail for compliance',
+      'Append-only audit controls in source; no compliance certification claimed',
       'Flutter mobile with controlled API access',
     ],
     vi: [
       'Quy trình duyệt Người tạo–Người duyệt với RBAC',
       'Sổ cái kép cho tính nhất quán tài chính',
-      'Dấu vết kiểm toán bất biến cho tuân thủ',
+      'Kiểm soát audit chỉ thêm trong mã nguồn; không khẳng định chứng nhận tuân thủ',
       'Flutter mobile với quyền truy cập API được kiểm soát',
     ],
   },
   techStack: ['Python', 'FastAPI', 'PostgreSQL', 'Flutter', 'Docker'],
   status: 'implemented',
-  evidenceUrl: 'https://github.com/imtarget05/QuanLyKho/blob/main/README.md',
+  evidenceUrl: 'https://github.com/imtarget05/QuanLyKho/blob/363dcfdeba837d25d44058ac78e63016059a2e28/README.md',
 };

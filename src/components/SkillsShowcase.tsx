@@ -34,15 +34,15 @@ export function SkillsShowcase() {
       <div className="container-custom">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-12">
           <div>
-            <p className="eyebrow">05 / {lang === 'en' ? 'SKILLS SHOWCASE' : 'TRÌNH TRÌNH KỸ NĂNG'}</p>
-            <motion.h2
+            <p className="eyebrow">05 / {lang === 'en' ? 'SKILLS SHOWCASE' : 'KỸ NĂNG & NĂNG LỰC'}</p>
+            <motion.h1
               className="text-4xl md:text-6xl font-display font-bold tracking-tight text-foreground mb-4"
               initial={reducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
               {headings[lang]}
-            </motion.h2>
+            </motion.h1>
             <p className="text-lg text-muted-foreground max-w-lg">
               {subtitles[lang]}
             </p>

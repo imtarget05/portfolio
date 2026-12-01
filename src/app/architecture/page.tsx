@@ -1,23 +1,6 @@
-import { Metadata } from 'next';
-import { useLang } from '@/components/LanguageProvider';
-import {
-  ArchitectureExplorer,
-  flashsaleArchitecture,
-  aksSreArchitecture,
-  quanlykhoArchitecture,
-  incidentiqArchitecture,
-  portfolioProductionArchitecture,
-  portfolioLocalArchitecture,
-  portfolioCICDArchitecture,
-  portfolioServerlessArchitecture,
-} from '@/components/architecture';
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
-
-const ArchitecturePageContent = dynamic(
-  () => import('./_content').then((mod) => mod.ArchitecturePageContent),
-  { ssr: false }
-);
+import { LanguageProvider } from '@/components/LanguageProvider';
+import type { Metadata } from 'next';
+import { ArchitecturePageContent } from './_content';
 
 export const metadata: Metadata = {
   title: 'Architecture Showcase',
@@ -25,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ArchitecturePage() {
-  return <ArchitecturePageContent />;
+  return <LanguageProvider><ArchitecturePageContent /></LanguageProvider>;
 }

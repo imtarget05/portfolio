@@ -42,8 +42,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           vi: 'Xây dựng phần mềm mở rộng, ứng dụng thông minh và hệ thống đám mây tin cậy.',
         },
         'hero.subheadline': {
-          en: "I'm a Fullstack Software Engineer specializing in backend development, cloud infrastructure, and AI-powered applications.",
-          vi: "Tôi là kỹ sư phần mềm tập trung vào backend, hạ tầng đám mây và ứng dụng AI.",
+          en: "I'm an early-career Software Engineer focused on backend development, cloud infrastructure, and applied AI.",
+          vi: "Tôi là kỹ sư phần mềm đầu sự nghiệp, tập trung vào backend, hạ tầng đám mây và AI ứng dụng.",
         },
         'hero.cta': {
           en: 'Have a project in mind? Let’s build something great.',

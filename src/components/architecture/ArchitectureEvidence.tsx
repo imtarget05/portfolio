@@ -28,7 +28,7 @@ export function ArchitectureEvidence({
           <h3 className="text-sm font-semibold text-foreground">
             {lang === 'en' ? 'Verification Status' : 'Trạng thái xác minh'}
           </h3>
-          <span className={`px-2 py-0.5 rounded text-[10px] font-medium border ${label.color}`}>
+          <span data-evidence-status={status} className={`px-2 py-0.5 rounded text-[10px] font-medium border ${label.color}`}>
             {label[lang]}
           </span>
           {commitSha && (

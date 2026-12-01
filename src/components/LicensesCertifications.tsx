@@ -11,6 +11,7 @@ export function LicensesCertifications() {
 
   const title = lang === 'en' ? 'Licenses & Certifications' : 'Giấy phép & Chứng chỉ';
   const subtitle = lang === 'en' ? 'Verified credentials and language proficiency.' : 'Chứng chỉ đã xác thực và trình độ ngoại ngữ.';
+  const testDate = lang === 'en' ? 'Test date' : 'Ngày thi';
   const issued = lang === 'en' ? 'Issued' : 'Cấp';
   const expires = lang === 'en' ? 'Expires' : 'HSL';
   const score = lang === 'en' ? 'Score' : 'Điểm';
@@ -48,6 +49,11 @@ export function LicensesCertifications() {
         <h3 className="cert-name font-bold text-foreground text-lg leading-tight text-center">{cert.name[lang]}</h3>
         <p className="cert-issuer text-sm text-muted-foreground">{cert.issuer[lang]}</p>
         <div className="cert-meta mt-2 space-y-1">
+          {cert.testDate && (
+            <span className="cert-meta-item flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="meta-label font-semibold text-foreground">{testDate}</span> {cert.testDate[lang]}
+            </span>
+          )}
           {cert.date && (
             <span className="cert-meta-item flex items-center gap-1 text-xs text-muted-foreground">
               <span className="meta-label font-semibold text-foreground">{issued}</span> {cert.date[lang]}

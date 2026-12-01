@@ -5,9 +5,8 @@ import { useLang } from '@/components/LanguageProvider';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { ArchitectureLegend } from './ArchitectureLegend';
 import { ArchitectureEvidence } from './ArchitectureEvidence';
-import { ArchitectureStatus } from './types';
 import type { ArchitectureDiagram as DiagramType } from './types';
-import { Layers, Server, Activity, Code, Monitor, Maximize2, ExternalLink } from 'lucide-react';
+import { Layers, Server, Activity, Code, Monitor } from 'lucide-react';
 
 const DIAGRAM_TYPES = [
   { key: 'system', label: { en: 'System Flow', vi: 'Luồng Hệ thống' }, icon: Layers },
@@ -24,19 +23,11 @@ interface ArchitectureExplorerProps {
 
 export function ArchitectureExplorer({ diagrams, className }: ArchitectureExplorerProps) {
   const { lang } = useLang();
-  const [activeDiagram, setActiveDiagram] = useState<string>('system');
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
+  const [selectedKey, setSelectedKey] = useState('system');
+  const keys = Object.keys(diagrams);
+  const activeDiagram = diagrams[selectedKey] ? selectedKey : keys[0];
   const diagram = diagrams[activeDiagram];
-  if (!diagram) return null;
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.();
-    } else {
-      document.exitFullscreen?.();
-    }
-  };
+  if (!diagram) return <p role="status">{lang === 'en' ? 'No architecture diagrams available.' : 'Chưa có sơ đồ kiến trúc.'}</p>;
 
   return (
     <div className={`w-full ${className ?? ''}`}>
@@ -49,14 +40,18 @@ export function ArchitectureExplorer({ diagrams, className }: ArchitectureExplor
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          {DIAGRAM_TYPES.map((dt) => {
-            const isActive = activeDiagram === dt.key;
-            const Icon = dt.icon;
+        <div className="flex flex-wrap items-center gap-3">
+          {keys.length > 1 && keys.map((key) => {
+            const dt = DIAGRAM_TYPES.find((type) => type.key === key);
+            const label = dt?.label[lang] ?? diagrams[key].title[lang];
+            const isActive = activeDiagram === key;
+            const Icon = dt?.icon ?? Layers;
             return (
               <button
-                key={dt.key}
-                onClick={() => setActiveDiagram(dt.key)}
+                key={key}
+                onClick={() => setSelectedKey(key)}
+                aria-pressed={isActive}
+                aria-label={label}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                   isActive
                     ? 'bg-primary text-primary-foreground border border-primary'
@@ -64,25 +59,20 @@ export function ArchitectureExplorer({ diagrams, className }: ArchitectureExplor
                 }`}
               >
                 <Icon size={14} />
-                <span className="hidden sm:inline">{dt.label[lang]}</span>
+                <span>{label}</span>
               </button>
             );
           })}
 
-          <button
-            onClick={toggleFullscreen}
-            className="p-2 text-muted-foreground hover:text-primary rounded-lg hover:bg-muted transition-colors"
-            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-          >
-            <Maximize2 size={16} />
-          </button>
         </div>
       </div>
 
       {/* Diagram content */}
       <div className="grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-8 min-w-0">
           <ArchitectureDiagram
+            key={diagram.id}
+            diagramTitle={diagram.title[lang]}
             nodes={diagram.nodes}
             edges={diagram.edges}
             highlightPath={diagram.status === 'production-verified' ? diagram.edges.map((e) => e.from).filter(Boolean) : undefined}

@@ -46,13 +46,13 @@ export function Hero() {
         </motion.div>
         <div className="cinematic-copy">
           <motion.p key={`overline-${lang}`} className="cinematic-overline" initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .2 }}>
-            {lang === 'en' ? 'SOFTWARE ENGINEER / PORTFOLIO' : 'KỸ SƯ PHẦN MỀM / HỒ SƠ DỰ ÁN'}
+            {lang === 'en' ? 'EARLY-CAREER SOFTWARE ENGINEER / PORTFOLIO' : 'KỸ SƯ PHẦN MỀM ĐẦU SỰ NGHIỆP / HỒ SƠ DỰ ÁN'}
           </motion.p>
           <motion.h1 key={`name-${lang}`} id="hero-name" className={lang === 'vi' ? 'hero-name-vi' : undefined} initial={reducedMotion ? false : { opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .3 }}>
             {lang === 'en' ? <>MAI NGUYEN<br />BINH TAN<span>.</span></> : <>MAI NGUYỄN<br />BÌNH TÂN<span>.</span></>}
           </motion.h1>
           <motion.p key={`role-${lang}`} className="cinematic-role" initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .45 }}>
-            {lang === 'en' ? 'Software Engineer — Backend, Cloud Infrastructure & Applied AI' : 'Kỹ sư phần mềm — Backend, Hạ tầng đám mây & AI ứng dụng'}
+            {lang === 'en' ? 'Early-Career Software Engineer — Backend, Cloud Infrastructure & Applied AI' : 'Kỹ sư phần mềm đầu sự nghiệp — Backend, Hạ tầng đám mây & AI ứng dụng'}
           </motion.p>
           <motion.p className="cinematic-description" initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .55 }}>
             {lang === 'en' ? 'Reliable backends. Thoughtful cloud systems. Applied AI built for real work.' : 'Backend tin cậy. Hạ tầng cloud có chiều sâu. AI ứng dụng cho công việc thực tế.'}

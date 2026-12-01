@@ -1,19 +1,20 @@
 // Claims here describe what the linked repositories document, not independent
-// proof of a live production deployment. Snapshot reviewed 25 October 2026.
+// proof of a live production deployment. Flagship snapshots reviewed 1 December 2026;
+// other entries retain their previously recorded scope and need separate refresh.
 export const projectEvidence: Record<string, {
   scope: { en: string; vi: string };
   proof: { en: string; vi: string };
   boundary: { en: string; vi: string };
 }> = {
   flashsale: {
-    scope: { en: 'Order reliability and operations workflows share one repository. The code documents inventory concurrency controls and event handling.', vi: 'Luồng đơn hàng và vận hành nằm trong cùng một repository. Mã nguồn ghi lại cách kiểm soát tồn kho đồng thời và xử lý sự kiện.' },
-    proof: { en: 'Architecture notes, recruiter evidence and recorded CI runs are linked below. 175/175 tests recorded on commit baf2aa16 with PostgreSQL 15, RabbitMQ, Redis and MongoDB.', vi: 'Tài liệu kiến trúc, ghi chú kiểm chứng và các lần chạy CI được dẫn bên dưới. 175/175 test được ghi nhận trên commit baf2aa16 với PostgreSQL 15, RabbitMQ, Redis và MongoDB.' },
-    boundary: { en: 'Payments are simulated. Latest main CI run checked on 25 Oct 2026 passed Java unit and integration tests, image build, manifests and Sonar. Deployment workflow skipped deploy jobs. No real bank rail, active AKS or measured throughput claim.', vi: 'Thanh toán là mô phỏng. Lần chạy CI trên nhánh main được kiểm tra ngày 25/10/2026 đã pass kiểm thử đơn vị và tích hợp Java, build image, manifest và Sonar. Luồng triển khai đã bỏ qua tác vụ triển khai. Không có đường ray ngân hàng thật, cluster AKS đang chạy hoặc yêu cầu đo throughput.' },
+    scope: {"en": "Java Spring Boot payment service with PostgreSQL idempotency, transactional outbox, RabbitMQ consumers and Redis caching.", "vi": "Dịch vụ thanh toán Java Spring Boot với idempotency PostgreSQL, transactional outbox, consumer RabbitMQ và cache Redis."},
+    proof: {"en": "Immutable source snapshot 4327f4c records 175 passing tests at aa5ac1c on 19 Nov 2026 and subsequent local drills. These are repository records, not tests rerun by this portfolio repair.", "vi": "Snapshot mã nguồn 4327f4c ghi nhận 175 test đạt tại aa5ac1c ngày 19/11/2026 và các lần thực hành local sau đó. Đây là bản ghi repository, không phải test được chạy lại khi sửa portfolio."},
+    boundary: {"en": "Local payment providers are simulated. No live bank rail, continuously running AKS platform or production throughput is established; local k6 runs are not production benchmarks.", "vi": "Nhà cung cấp thanh toán local là mô phỏng. Chưa xác lập kết nối ngân hàng thật, nền tảng AKS chạy liên tục hoặc throughput production; kết quả k6 local không phải benchmark production."},
   },
   quanlykho: {
-    scope: { en: 'Flutter and FastAPI/PostgreSQL workflows cover warehouse records, approvals and inventory history.', vi: 'Các luồng Flutter và FastAPI/PostgreSQL bao gồm ghi nhận kho, phê duyệt và lịch sử tồn kho.' },
-    proof: { en: 'The repository documents the employee app and links a recorded CI run. Main CI succeeded including database-backed adversarial banking tests.', vi: 'Repository có tài liệu cho ứng dụng nhân viên và liên kết tới một lần chạy CI đã ghi nhận. CI chính đã thành công bao gồm các kiểm thử ngân hàng đối đầu có cơ sở dữ liệu.' },
-    boundary: { en: 'Financial operations are simulations; this is not banking or real-money software.', vi: 'Các nghiệp vụ tài chính là mô phỏng; đây không phải phần mềm ngân hàng hay giao dịch tiền thật.' },
+    scope: {"en": "Flutter and FastAPI/PostgreSQL workflows cover inventory, scoped approvals, double-entry bookkeeping and append-only audit controls.", "vi": "Luồng Flutter và FastAPI/PostgreSQL gồm tồn kho, duyệt theo phạm vi, sổ cái kép và kiểm soát audit chỉ thêm."},
+    proof: {"en": "README snapshot 363dcfde records CI at 2e753d1 on 17 Nov 2026: 1,285 backend passed, 8 skipped, 1 xfailed and 355 frontend passed. No fresh project-suite run is claimed here.", "vi": "README snapshot 363dcfde ghi CI tại 2e753d1 ngày 17/11/2026: backend đạt 1.285, bỏ qua 8, xfailed 1; frontend đạt 355. Không khẳng định đã chạy lại suite dự án ở đây."},
+    boundary: {"en": "Financial and treasury operations are simulations, not verified banking integrations, real-money processing or certified compliance. Preview endpoints do not establish production SLAs.", "vi": "Nghiệp vụ tài chính và ngân quỹ là mô phỏng, không phải tích hợp ngân hàng đã xác minh, giao dịch tiền thật hoặc chứng nhận tuân thủ. Endpoint preview không xác lập SLA production."},
   },
   'doc-intelligence': {
     scope: { en: 'The repository documents document search, retrieval and citation-aware answer flows across its services.', vi: 'Repository ghi lại các luồng tìm kiếm tài liệu, truy xuất và trả lời kèm nguồn dẫn giữa các dịch vụ.' },
@@ -21,9 +22,9 @@ export const projectEvidence: Record<string, {
     boundary: { en: 'The latest checked nightly load test failed; frontend and backend were not verified as one release.', vi: 'Bài kiểm thử tải nightly được kiểm tra gần nhất đã thất bại; frontend và backend chưa được xác nhận cùng một bản phát hành.' },
   },
   'aks-sre': {
-    scope: { en: 'Terraform and GitOps exercises include a recorded temporary AKS validation.', vi: 'Các bài thực hành Terraform và GitOps có một lần kiểm chứng AKS tạm thời được ghi lại.' },
-    proof: { en: 'The Phase 7A record documents ACR pull and workload identity checks on the temporary cluster. Main PR gate, GitOps validation, SBOS passed. Local kind drill deployed two replicas, observed HTTP 200, injected ErrImagePull, kept old replicas serving, restored with rollout undo.', vi: 'Biên bản Phase 7A ghi lại kiểm tra ACR pull và workload identity trên cluster tạm thời. Cổng PR chính, xác thực GitOps, SBOS đã pass. Bản kiểm tra kind cục bộ đã triển khai hai bản sao, quan sát HTTP 200, tiêm ErrImagePull, giữ bản sao cũ phục vụ, khôi phục bằng rollout undo.' },
-    boundary: { en: 'The cluster was torn down; there is no evidence of a continuously running production cluster or SLO history. Single-node kind drill with repo Node workload only.', vi: 'Cluster đã được gỡ sau thử nghiệm; không có bằng chứng về cluster production chạy liên tục hoặc lịch sử SLO. Bản kiểm tra kind đơn nút chỉ với khối Node của repo.' },
+    scope: {"en": "Terraform Azure blueprint, Argo CD configuration, static policy gates and observability manifests with recorded local kind exercises.", "vi": "Bản thiết kế Azure Terraform, cấu hình Argo CD, cổng chính sách tĩnh và manifest quan sát với các bản ghi thực hành kind local."},
+    proof: {"en": "README snapshot d1363b70 links kind rollback evidence from 19 Nov 2026 and records a separate three-node recovery drill on 28 Nov 2026. The records are not fresh tests of this portfolio release.", "vi": "README snapshot d1363b70 dẫn bằng chứng rollback kind ngày 19/11/2026 và ghi thực hành khôi phục ba node riêng ngày 28/11/2026. Các bản ghi không phải kiểm thử mới của lần phát hành portfolio này."},
+    boundary: {"en": "The 28 Nov 2026 cloud evidence is Terraform validation and mock plans. Azure runtime, cloud failover and GitOps promotion require separate validation; public mirrors do not establish an active private AKS topology or production SLOs.", "vi": "Bằng chứng cloud ngày 28/11/2026 là kiểm tra Terraform và mock plan. Runtime Azure, failover cloud và GitOps promotion cần xác minh riêng; bản mirror công khai không xác lập topology AKS riêng đang hoạt động hoặc SLO production."},
   },
   minierp: {
     scope: { en: 'A manufacturing ERP simulation documents lot allocation, FEFO, BOM and traceability workflows.', vi: 'Bản mô phỏng ERP sản xuất ghi lại phân bổ theo lô, FEFO, BOM và truy xuất nguồn gốc.' },
@@ -31,9 +32,9 @@ export const projectEvidence: Record<string, {
     boundary: { en: 'No live factory deployment is verified. Historical test counts are not a fresh test result.', vi: 'Chưa có bằng chứng triển khai tại nhà máy thật. Số lượng test trong tài liệu không phải kết quả kiểm thử mới.' },
   },
   incidentiq: {
-    scope: { en: 'Tenant-aware retrieval and ETL for AI incident triage. RAG, MCP, LangGraph workflows documented.', vi: 'Truy xuất nhận diện thuê và ETL cho phân loại sự cố AI. RAG, MCP, LangGraph được ghi lại.' },
-    proof: { en: 'PR #16 carries 30-case local keyword run and 30-case local hybrid run with real Workers AI embeddings plus in-memory cosine index. Both had 20/20 document ID Recall@5 and 10/10 abstentions.', vi: 'PR #16 mang theo 30-case local keyword run và 30-case local hybrid run với embedding Workers AI thực kèm chỉ mục cosine trong bộ nhớ. Cả hai có 20/20 Recall@5 mã tài liệu và 10/10 từ chối.' },
-    boundary: { en: 'PRs #13, #14 and #16 still require review and are not on main. Local vector run excluded hosted Vectorize and ETL; proves no retrieval gain over keyword on this corpus.', vi: 'PR #13, #14 và #16 vẫn cần xem xét và chưa trên nhánh main. Bản chạy vector cục bộ loại trừ Vectorize và ETL được lưu trữ; chứng minh không có lợi thế truy xuất so với từ khóa trên tập dữ liệu này.' },
+    scope: {"en": "Tenant-aware Python Worker API with D1 metadata/FTS, Workers AI, optional Vectorize retrieval, document ETL and a TypeScript tool endpoint.", "vi": "API Python Worker nhận diện tenant với metadata/FTS D1, Workers AI, Vectorize tùy chọn, ETL tài liệu và endpoint công cụ TypeScript."},
+    proof: {"en": "Source snapshot d7e3e57 documents implemented paths. Historical 19 Nov 2026 local 30-case keyword and hybrid records report 20/20 document ID Recall@5 and 10/10 abstentions on one synthetic corpus, using real Workers AI and an in-memory cosine index.", "vi": "Snapshot d7e3e57 ghi các luồng đã triển khai. Bản ghi keyword và hybrid local 30 case ngày 19/11/2026 báo 20/20 Recall@5 mã tài liệu và 10/10 từ chối trên một corpus tổng hợp, dùng Workers AI thật và chỉ mục cosine trong bộ nhớ."},
+    boundary: {"en": "That local run excluded hosted Vectorize and ETL and showed no retrieval gain over keyword. Live retrieval quality, tenant isolation, ETL recovery, frontend authentication and production deployment need separate validation.", "vi": "Lần chạy local đó không gồm Vectorize được host và ETL, không cho thấy lợi thế truy xuất so với từ khóa. Chất lượng thực tế, cách ly tenant, khôi phục ETL, xác thực frontend và triển khai production cần xác minh riêng."},
   },
   supportdesk: {
     scope: { en: 'Ticket workflows, grounded AI drafts, output guardrails and evaluation code are documented.', vi: 'Repository ghi lại luồng ticket, bản nháp AI dựa trên tài liệu, rào chắn đầu ra và mã đánh giá.' },

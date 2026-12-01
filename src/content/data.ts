@@ -26,11 +26,11 @@ export const experience = {
   items: [
     {
       id: 'fullstack-intern',
-      role: { en: 'Fullstack Intern', vi: 'Thực tập sinh Fullstack' },
+      role: { en: 'Full-Stack Developer Intern', vi: 'Thực tập sinh Phát triển Full-Stack' },
       company: { en: 'ERA Group', vi: 'Công ty TNHH ERA Group' },
-      period: { en: '3 months', vi: '3 tháng' },
-      description: { en: 'Fullstack development internship contributing to frontend and backend features, API integration, and UI components.', vi: 'Thực tập phát triển fullstack tham gia tính năng frontend và backend, tích hợp API và các thành phần giao diện.' },
-      tech: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+      period: { en: 'August–October 2026', vi: 'Tháng 8–10/2026' },
+      description: { en: 'Contributed to WordPress website development and maintenance during a full-stack development internship.', vi: 'Tham gia phát triển và bảo trì website WordPress trong kỳ thực tập phát triển full-stack.' },
+      tech: ['WordPress'],
     },
   ],
 };
@@ -69,7 +69,7 @@ export const contact = {
   buttonWork: { en: 'View My Work', vi: 'Xem công việc của tôi' },
   buttonContact: { en: "Let's Work Together", vi: 'Hãy làm việc cùng nhau' },
   email: 'tanmainguyenbinh@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/mainguyenbinhtan2005/?isSelfProfile=true',
+  linkedin: 'https://www.linkedin.com/in/mainguyenbinhtan2005/',
   github: 'https://github.com/imtarget05',
   location: { en: 'Ho Chi Minh City, Vietnam', vi: 'Thành phố Hồ Chí Minh, Việt Nam' },
 };
@@ -80,7 +80,7 @@ export const education = [
   {
     id: 'uit',
     school: { en: 'University of Information Technology (UIT)', vi: 'Trường Đại học Công nghệ Thông tin (UIT)' },
-    period: { en: '2023 — 2027', vi: '2023 — 2027' },
+    period: { en: '2023 — Expected graduation 2027', vi: '2023 — Dự kiến tốt nghiệp 2027' },
     location: { en: 'Ho Chi Minh City, Vietnam', vi: 'TP. Hồ Chí Minh, Việt Nam' },
   },
 ];
@@ -90,8 +90,8 @@ export const certifications = [
     id: 'toeic-lr',
     name: { en: 'TOEIC Listening & Reading', vi: 'TOEIC Nghe/Đọc' },
     issuer: { en: 'ETS / IIG Vietnam', vi: 'ETS / IIG Việt Nam' },
-    date: { en: 'Jan 2026', vi: '01/2026' },
-    expiry: { en: 'Jan 2027', vi: '01/2027' },
+    testDate: { en: '10 January 2025', vi: '10/01/2025' },
+    expiry: { en: '10 January 2027', vi: '10/01/2027' },
     score: { en: '595/990', vi: '595/990' },
     image: '/images/certificates/TOEIC_Listening_Reading_Certificate.png',
   },
@@ -99,8 +99,8 @@ export const certifications = [
     id: 'toeic-sw',
     name: { en: 'TOEIC Speaking & Writing', vi: 'TOEIC Nói/Viết' },
     issuer: { en: 'ETS / IIG Vietnam', vi: 'ETS / IIG Việt Nam' },
-    date: { en: 'Apr 2026', vi: '04/2026' },
-    expiry: { en: 'Apr 2027', vi: '04/2027' },
+    testDate: { en: '6 April 2025', vi: '06/04/2025' },
+    expiry: { en: '5 April 2027', vi: '05/04/2027' },
     score: { en: '210/400', vi: '210/400' },
     image: '/images/certificates/TOEIC_Speaking_Writing_Certificate.png',
   },
@@ -176,7 +176,7 @@ export const languages = [
   {
     name: { en: 'English', vi: 'Tiếng Anh' },
     level: { en: 'TOEIC 595 / 990', vi: 'TOEIC 595 / 990' },
-    detail: { en: 'Listening/Reading: 595 · Speaking/Writing: 210 · Valid until Jan 2027', vi: 'Nghe/Đọc: 595 · Nói/Viết: 210 · HSL đến 01/2027' },
+    detail: { en: 'Listening/Reading: 595 (valid until 10 Jan 2027) · Speaking/Writing: 210 (valid until 5 Apr 2027)', vi: 'Nghe/Đọc: 595 (hạn 10/01/2027) · Nói/Viết: 210 (hạn 05/04/2027)' },
   },
 ];
 
@@ -275,8 +275,8 @@ export const nav = {
 
 export const hero = {
   headline: {
-    en: 'Software & Cloud Engineer',
-    vi: 'Kỹ sư Phần mềm & Đám mây',
+    en: 'Early-Career Software Engineer',
+    vi: 'Kỹ sư Phần mềm đầu sự nghiệp',
   },
   subheadline: {
     en: 'Backend Systems · DevOps · Applied AI',
@@ -292,8 +292,8 @@ export const hero = {
 
 export const about = {
   title: { en: 'About Me', vi: 'Về Tôi' },
-  introEn: `I'm a Software & Cloud Engineer focused on backend reliability, infrastructure automation, and applied AI. I build systems that work beyond the demo — with transactional reliability, GitOps delivery, and verifiable engineering evidence.`,
-  introVi: `Tôi là Kỹ sư Phần mềm & Đám mây tập trung vào độ tin cậy backend, tự động hóa hạ tầng và AI ứng dụng. Tôi xây dựng các hệ thống vận hành được ngoài bản demo — với độ tin cậy giao dịch, triển khai GitOps và bằng chứng kỹ thuật có thể xác minh.`,
+  introEn: `I'm an early-career Software Engineer focused on backend reliability, infrastructure automation, and applied AI. I build systems that work beyond the demo — with transactional reliability, GitOps delivery, and verifiable engineering evidence.`,
+  introVi: `Tôi là Kỹ sư Phần mềm đầu sự nghiệp, tập trung vào độ tin cậy backend, tự động hóa hạ tầng và AI ứng dụng. Tôi xây dựng các hệ thống vận hành được ngoài bản demo — với độ tin cậy giao dịch, triển khai GitOps và bằng chứng kỹ thuật có thể xác minh.`,
   focusEn: `My focus is on clean architecture, performance, maintainability, and delivering practical solutions from development to deployment — backed by tests, CI, and honest boundaries.`,
   focusVi: `Tôi chú trọng kiến trúc rõ ràng, hiệu năng, khả năng bảo trì và khả năng triển khai vận hành thực tế — được hỗ trợ bởi kiểm thử, CI và ranh giới trung thực.`,
 };
@@ -410,46 +410,49 @@ export const projects = [
     roleFit: {
       backend: 5, devops: 4, ai: 1, bank: 5, network: 2, erp: 4,
     },
-    description: {
-      en: 'High-concurrency e-commerce backend for Flash Sale events. Java Spring Boot with PostgreSQL, Redis and RabbitMQ. Demonstrates transactional reliability, idempotency, Transactional Outbox pattern, and failure recovery under concurrent load.',
-      vi: 'Hệ thống backend thương mại điện tử cao đồng thời cho các đợt Flash Sale. Java Spring Boot với PostgreSQL, Redis và RabbitMQ. Chứng minh độ tin cậy giao dịch, idempotency, mẫu Transactional Outbox và khôi phục khi lỗi xảy ra dưới tải đồng thời.',
-    },
+    description: {"en": "Java Spring Boot payment microservice with PostgreSQL idempotency, transactional outbox, RabbitMQ messaging and Redis caching. Explores concurrent retries, dual-write consistency and failure recovery.", "vi": "Microservice thanh toán Java Spring Boot với idempotency PostgreSQL, transactional outbox, thông điệp RabbitMQ và cache Redis. Thực hành thử lại đồng thời, nhất quán dual-write và khôi phục khi lỗi."},
     tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Docker', 'GitHub Actions'],
     github: 'https://github.com/imtarget05/FlashSale-Backend',
     image: undefined,
     featured: true,
     order: 1,
-    problem: 'Concurrent checkouts can oversell inventory; asynchronous workers can lose, duplicate or indefinitely retry business events.',
-    problemVi: 'Nhiều lượt thanh toán cùng lúc có thể bán vượt tồn kho; tác vụ bất đồng bộ có thể làm mất, lặp hoặc liên tục xử lý lại sự kiện nghiệp vụ.',
-    solution: 'Stock-conservation checks with Redis/Lua, PostgreSQL concurrency control, Transactional Outbox/Inbox patterns, Dead Letter Queue replay, RBAC and Clean Architecture boundaries. 175 tests pass on the public baseline.',
-    solutionVi: 'Kiểm soát tồn kho bằng Redis/Lua và PostgreSQL; dùng outbox/inbox, hàng đợi lỗi, phân quyền và ranh giới kiến trúc rõ ràng. 175 test đạt trên baseline công khai.',
-    architecture: 'Clean Architecture with separated bounded contexts. FlashSale handles order reliability; event-driven communication via RabbitMQ with Transactional Outbox pattern for eventual consistency. PostgreSQL as primary store, Redis for caching and atomic inventory operations.',
+    problem: "Concurrent payment retries can duplicate charges or business events; database commits and broker publication can fail independently.",
+    problemVi: "Thử lại thanh toán đồng thời có thể tạo giao dịch hoặc sự kiện trùng; giao dịch cơ sở dữ liệu và phát thông điệp có thể lỗi độc lập.",
+    solution: "PostgreSQL unique-key idempotency with identical-request replay and payload conflict detection. Payment and outbox records commit atomically; a polling relay publishes through RabbitMQ confirms. Redis cache errors fall back to the database.",
+    solutionVi: "Idempotency bằng khóa duy nhất PostgreSQL, trả lại kết quả khi yêu cầu giống nhau và phát hiện payload xung đột. Thanh toán và outbox được commit nguyên tử; polling relay phát sự kiện qua RabbitMQ confirms. Lỗi cache Redis chuyển về cơ sở dữ liệu.",
+    architecture: "Java Spring Boot payment bounded context with PostgreSQL payment records and transactional outbox, a scheduled SKIP LOCKED relay, RabbitMQ consumers/retry/DLQ paths, and Redis look-aside caching. Consumers run within the payment service; no separate inventory service is claimed.",
     mermaid: `flowchart TB
-    Client[Client]:::client -->|HTTP| API[Spring Boot API]:::service
-    API -->|idempotency key| Redis[(Redis)]:::store
-    API -->|tx + outbox| PG[(PostgreSQL)]:::store
-    API -->|publish| MQ[(RabbitMQ)]:::bus
-    MQ -->|consume| Worker[Worker Service]:::service
-    Worker -->|update| PG
-    Redis -->|atomic check| PG
-    classDef client fill:#e2dbce,stroke:#a14731,color:#1b2020;
-    classDef service fill:#f3eee5,stroke:#a14731,color:#1b2020;
-    classDef store fill:#d6cec0,stroke:#a14731,color:#1b2020;
-    classDef bus fill:#deb997,stroke:#a14731,color:#1b2020;`,
+    Client[Client] -->|HTTP payment / retry| API[Spring Boot Payment API]
+    API -->|unique key / payment + outbox transaction| PG[(PostgreSQL)]
+    API -->|look-aside cache| Redis[(Redis)]
+    PG -->|SKIP LOCKED poll| Relay[Outbox Relay]
+    Relay -->|publisher confirms| MQ[(RabbitMQ)]
+    MQ -->|consume| Consumer[Payment Consumer]
+    Consumer -->|update state| PG
+    Consumer -->|failed messages| DLQ[Retry / DLQ]`,
     engineeringDecisions: [
-      'Redis Lua scripts for atomic inventory decrement under concurrent load',
-      'Transactional outbox pattern to decouple domain events from API responses',
-      'DLQ (Dead Letter Queue) with retry and reconciliation workflows',
-      'Clean Architecture boundaries between order and operations contexts',
-      'Idempotency keys for safe retry of payment and order operations'
+      "PostgreSQL unique-key insertion is authoritative for idempotency; Redis is a cache, not the deduplication authority",
+      "Payment and outbox records share a transaction to avoid a database/broker dual write",
+      "A scheduled SKIP LOCKED relay uses correlated publisher confirms before marking delivery",
+      "RabbitMQ retry and dead-letter paths handle failed message processing",
+      "A payment-provider port separates simulated local providers from external adapters"
     ],
     evidence: [
-      { label: 'Recruiter evidence and caveats', url: 'https://github.com/imtarget05/FlashSale-Backend/blob/main/docs/RECRUITER-EVIDENCE.md' },
-      { label: 'CI verification evidence', url: 'https://github.com/imtarget05/FlashSale-Backend/blob/main/docs/evidence/ci-verification.md' },
-      { label: 'Latest recorded CI run', url: 'https://github.com/imtarget05/FlashSale-Backend/actions/runs/44504582438' }
+      {
+        "label": "Source snapshot and verification boundaries",
+        "url": "https://github.com/imtarget05/FlashSale-Backend/blob/4327f4c3557536c40b7ebdc278bed132f8ad58b7/README.md"
+      },
+      {
+        "label": "Recorded recruiter evidence — 21 Nov 2026",
+        "url": "https://github.com/imtarget05/FlashSale-Backend/blob/4327f4c3557536c40b7ebdc278bed132f8ad58b7/docs/portfolio/recruiter-evidence-2026-11-21.md"
+      },
+      {
+        "label": "Historical CI run",
+        "url": "https://github.com/imtarget05/FlashSale-Backend/actions/runs/44504582438"
+      }
     ],
-    limitations: 'Payments are simulated. Latest main CI run checked on 25 Oct 2026 passed Java unit and integration tests, image build, manifests and Sonar. Deployment workflow skipped deploy jobs. No real bank rail, active AKS or measured throughput claim.',
-    status: '175/175 tests passing on baseline commit baf2aa16 (PostgreSQL 15, RabbitMQ, Redis, MongoDB). Main CI green. Re-run before claiming green CI on latest commit.',
+    limitations: "Payment-provider adapters are implemented, with simulated providers for local verification. No live bank-rail, continuously running AKS or production throughput claim. The README records local November 2026 drills; they do not establish production performance.",
+    status: "Historical CI evidence: 175 passed, 0 failed, 0 skipped at aa5ac1c on 19 Nov 2026, as recorded in the linked README. This portfolio repair did not rerun the FlashSale suite.",
     githubUrl: 'https://github.com/imtarget05/FlashSale-Backend',
     demoUrl: null,
   },
@@ -471,8 +474,8 @@ export const projects = [
     order: 3,
     problem: 'Warehouse records, approvals and exceptions become unreliable when inventory updates and operational decisions are not controlled and traceable.',
     problemVi: 'Dữ liệu kho, phê duyệt và ngoại lệ dễ thiếu tin cậy khi thay đổi tồn kho và quyết định vận hành không được kiểm soát, truy vết.',
-    solution: 'Flutter operations screens with FastAPI/PostgreSQL business API, role-based access control, maker–checker approval flows, inventory history and audit-oriented data model. 1,285 backend tests and 355 frontend tests pass on the recorded baseline.',
-    solutionVi: 'Giao diện Flutter với API FastAPI/PostgreSQL, phân quyền, quy trình duyệt người tạo–người duyệt, lịch sử tồn kho và mô hình dữ liệu hướng kiểm toán. 1.285 test backend và 355 test frontend đạt trên baseline đã ghi nhận.',
+    solution: "Flutter operations screens with FastAPI/PostgreSQL business API, scoped RBAC, maker-checker approval, double-entry bookkeeping and append-only audit controls. The linked README records a dated CI baseline; these counts are not new test results.",
+    solutionVi: "Giao diện vận hành Flutter với API FastAPI/PostgreSQL, RBAC theo phạm vi, duyệt người tạo–người duyệt, sổ cái kép và kiểm soát audit chỉ thêm. README được dẫn ghi baseline CI có ngày; đây không phải kết quả kiểm thử mới.",
     architecture: 'Flutter frontend communicating with FastAPI backend via REST API. PostgreSQL as primary data store with audit trails and double-entry bookkeeping. Docker containerized deployment with CI/CD pipeline.',
     mermaid: `flowchart TB
     Mobile[Flutter Mobile]:::client -->|REST API| API[FastAPI Backend]:::service
@@ -486,19 +489,24 @@ export const projects = [
     classDef store fill:#d6cec0,stroke:#a14731,color:#1b2020;
     classDef tool fill:#d9d2c6,stroke:#a14731,color:#1b2020;`,
     engineeringDecisions: [
-      'Flutter for mobile-first operations UX with controlled API access',
-      'FastAPI with PostgreSQL for transactional business logic and auditability',
-      'Maker-checker approval flow with RBAC for role-based operations',
-      'Audit-oriented data model with immutable operation history',
-      'Double-entry bookkeeping for financial consistency'
+      "Flutter web/mobile screens use controlled FastAPI access",
+      "PostgreSQL transactions and row-level concurrency controls protect inventory changes",
+      "Scoped RBAC and maker-checker approval prohibit self-approval in controlled operations",
+      "Append-only audit controls and compensating ledger entries preserve recorded operation history",
+      "Double-entry bookkeeping makes balancing invariants explicit"
     ],
     evidence: [
-      { label: 'README and scope disclaimers', url: 'https://github.com/imtarget05/QuanLyKho/blob/main/README.md' },
-      { label: 'Employee app design evidence', url: 'https://github.com/imtarget05/QuanLyKho/blob/main/docs/employee-app/README.md' },
-      { label: 'Recorded CI success', url: 'https://github.com/imtarget05/QuanLyKho/actions/runs/44129715048' }
+      {
+        "label": "Source snapshot and recorded CI baseline",
+        "url": "https://github.com/imtarget05/QuanLyKho/blob/363dcfdeba837d25d44058ac78e63016059a2e28/README.md"
+      },
+      {
+        "label": "Historical CI run — 17 Nov 2026",
+        "url": "https://github.com/imtarget05/QuanLyKho/actions/runs/44129715048"
+      }
     ],
-    limitations: 'Simulated financial operations: not banking software, not a live financial integration. Cloud/ML components are exploratory, not production-proven.',
-    status: '1,285 backend tests and 355 frontend tests passing on recorded baseline; main CI succeeded including database-backed adversarial banking tests. CI reviewed 25 Oct 2026.',
+    limitations: "Inventory, treasury and financial operations are simulations, not verified banking integrations or real-money processing. Local/demo records and preview links do not establish production SLAs or compliance certification.",
+    status: "Historical CI baseline at 2e753d1 on 17 Nov 2026: 1,285 backend passed, 8 skipped, 1 xfailed; 355 frontend passed, as recorded in the linked README. Not rerun by this portfolio repair.",
     githubUrl: 'https://github.com/imtarget05/QuanLyKho',
     demoUrl: null,
   },
@@ -544,10 +552,7 @@ export const projects = [
     roleFit: {
       backend: 3, devops: 5, ai: 3, bank: 3, network: 5, erp: 4,
     },
-    description: {
-      en: 'Infrastructure-as-Code platform on Azure Kubernetes Service. Terraform, Argo CD GitOps, OpenTelemetry observability, security policy, rollback procedures, and AI-assisted incident response. Blueprint infrastructure with local testing.',
-      vi: 'Nền tảng Infrastructure-as-Code trên Azure Kubernetes Service. Terraform, Argo CD GitOps, OpenTelemetry quan sát, chính sách bảo mật, quy trình rollback và AI hỗ trợ xử lý sự cố. Bản thiết kế hạ tầng có kiểm thử local.',
-    },
+    description: {"en": "Azure Kubernetes platform blueprint with Terraform, Argo CD configuration, static policy gates and observability manifests. Recorded local kind drills demonstrate deployment and recovery exercises; a continuously running production AKS platform is not established.", "vi": "Bản thiết kế nền tảng Azure Kubernetes với Terraform, cấu hình Argo CD, cổng chính sách tĩnh và manifest quan sát. Các bản ghi kind cục bộ minh họa triển khai và khôi phục; chưa xác lập nền tảng AKS production chạy liên tục."},
     tech: ['Kubernetes', 'Terraform', 'Argo CD', 'Azure', 'OpenTelemetry', 'Docker', 'GitHub Actions'],
     github: 'https://github.com/imtarget05/AKS-SRE-Platform',
     image: undefined,
@@ -555,39 +560,36 @@ export const projects = [
     order: 2,
     problem: 'Manual cloud provisioning is error-prone and slow; without GitOps and observability, production incidents take longer to detect and recover from.',
     problemVi: 'Cấu hình đám mây thủ công dễ sai và chậm; mà không có GitOps và quan sát, sự cố production khó phát hiện và khôi phục nhanh.',
-    solution: 'Terraform for AKS cluster and networking provisioning, Argo CD for GitOps continuous delivery, OpenTelemetry for distributed tracing and metrics, Azure Monitor for alerting, security policies with OPA/Gatekeeper, and automated rollback runbooks.',
-    solutionVi: 'Terraform cung cấp cluster AKS và mạng, Argo CD cho GitOps liên tục, OpenTelemetry cho tracing và chỉ số phân tán, Azure Monitor cảnh báo, chính sách bảo mật với OPA/Gatekeeper, và sổ chạy rollback tự động.',
-    architecture: 'Terraform-managed Azure AKS cluster with Argo CD GitOps sync from GitHub. Applications deployed via Helm charts with OpenTelemetry sidecars for observability. Security policies enforced via OPA Gatekeeper. Local validation with kind clusters before cloud apply.',
+    solution: "Terraform defines the Azure AKS and networking target. Argo CD manifests, static Kubernetes policy gates, OpenTelemetry and Prometheus/Alertmanager configuration support local kind exercises. Cloud runtime, promotion and failover require separate verification.",
+    solutionVi: "Terraform định nghĩa mục tiêu AKS và mạng Azure. Manifest Argo CD, cổng chính sách Kubernetes tĩnh, cấu hình OpenTelemetry và Prometheus/Alertmanager hỗ trợ thực hành kind cục bộ. Runtime cloud, promotion và failover cần xác minh riêng.",
+    architecture: "Azure infrastructure blueprint in Terraform with declarative Argo CD delivery and Kubernetes observability manifests. Local kind deployment and rollback evidence are distinct from the target Azure topology; no active AKS deployment or OPA Gatekeeper service is asserted.",
     mermaid: `flowchart TB
-    Dev[Developer]:::client -->|git push| GH[GitHub]:::service
-    GH -->|GitOps sync| AC[Argo CD]:::service
-    AC -->|deploy| AKS[(AKS Cluster)]:::infra
-    AKS -->|workloads| App[Application Pods]:::service
-    AKS -->|provision| TF[Terraform]:::tool
-    TF -->|infrastructure| Azure[Azure]:::cloud
-    OTel[OpenTelemetry]:::tool -->|traces/metrics| Monitor[Azure Monitor]:::monitor
-    App --> OTel
-    classDef client fill:#e2dbce,stroke:#a14731,color:#1b2020;
-    classDef service fill:#f3eee5,stroke:#a14731,color:#1b2020;
-    classDef infra fill:#d6cec0,stroke:#a14731,color:#1b2020;
-    classDef cloud fill:#deb997,stroke:#a14731,color:#1b2020;
-    classDef tool fill:#d9d2c6,stroke:#a14731,color:#1b2020;
-    classDef monitor fill:#cfc9be,stroke:#a14731,color:#1b2020;`,
+    Dev[Developer] -->|git push| GH[GitHub]
+    GH -->|GitOps configuration| AC[Argo CD]
+    AC -->|local deployment exercises| Kind[Local kind cluster]
+    TF[Terraform blueprint] -->|target infrastructure| AKS[Azure AKS target]
+    Policy[Static manifest policy gate] -->|validate manifests| AC
+    Kind -->|traces / metrics| OTel[OpenTelemetry]
+    OTel --> Metrics[Prometheus / Alertmanager]`,
     engineeringDecisions: [
-      'Infrastructure as Code with Terraform for reproducible AKS environments',
-      'Argo CD GitOps for declarative continuous delivery and drift detection',
-      'OpenTelemetry for distributed tracing, metrics and logs',
-      'OPA Gatekeeper for policy-as-code security enforcement',
-      'Kind-based local testing before cloud deployment',
-      'AI-assisted incident triage and runbook generation'
+      "Terraform separates the Azure infrastructure target from local kind validation",
+      "Argo CD configuration provides declarative GitOps boundaries and scoped project permissions",
+      "Static policy gates check Kubernetes manifests before runtime deployment",
+      "OpenTelemetry and Prometheus/Alertmanager manifests define observability paths",
+      "Read-only SRE incident-agent code supports diagnostics without claiming autonomous production remediation"
     ],
     evidence: [
-      { label: 'Phase 7A AKS validation proof', url: 'https://github.com/imtarget05/AKS-SRE-Platform/blob/main/docs/evidence/phase7a/phase7a-FINAL-PASS.md' },
-      { label: 'Platform README and limitations', url: 'https://github.com/imtarget05/AKS-SRE-Platform/blob/main/README.md' },
-      { label: 'Latest main CI run', url: 'https://github.com/imtarget05/AKS-SRE-Platform/actions/runs/44129715048' }
+      {
+        "label": "Source snapshot and local/cloud boundaries",
+        "url": "https://github.com/imtarget05/AKS-SRE-Platform/blob/d1363b70c69d86e4759b7e43329a128b2ad2ca19/README.md"
+      },
+      {
+        "label": "Recorded kind rollback — 19 Nov 2026",
+        "url": "https://github.com/imtarget05/AKS-SRE-Platform/blob/d1363b70c69d86e4759b7e43329a128b2ad2ca19/docs/evidence/local-kind-rollback-2026-11-19/README.md"
+      }
     ],
-    limitations: 'Blueprint infrastructure with local kind validation; temporary AKS cluster was torn down after validation. Single-node kind drill deployed two replicas, observed HTTP 200, injected ErrImagePull, kept old replicas serving, restored with rollout undo. No evidence of continuously running production cluster or SLO history.',
-    status: 'Local kind proofs and temporary real-AKS validation passed. Main PR gate, GitOps validation, SBOS green. Cluster torn down post-validation. Re-run before claiming production-grade CI.',
+    limitations: "Portfolio exercise with recorded local kind deployment/recovery evidence. Azure and AWS evidence in the 28 Nov 2026 record consists of Terraform validation and mock plans; cloud failover and GitOps promotion require runtime validation. Public mirrors do not establish private Azure networking or production SLO history.",
+    status: "Source snapshot documents local kind rollback on 19 Nov 2026 and a separate three-node recovery drill on 28 Nov 2026. These are historical repository records, not new validation by this portfolio repair.",
     githubUrl: 'https://github.com/imtarget05/AKS-SRE-Platform',
     demoUrl: null,
   },
@@ -634,33 +636,51 @@ export const projects = [
     roleFit: {
       backend: 4, devops: 4, ai: 5, bank: 3, network: 2, erp: 4,
     },
-    description: {
-      en: 'AI-powered incident response platform with RAG, MCP, and intelligent triage. Automates incident classification, runbook retrieval, and suggested remediation for SRE and support teams.',
-      vi: 'Nền tảng xử lý sự cố bằng AI với RAG, MCP và phân loại thông minh. Tự động hóa phân loại sự cố, truy xuất sổ chạy và đề xuất khắc phục cho đội SRE và hỗ trợ.',
-    },
-    tech: ['Python', 'FastAPI', 'RAG', 'MCP', 'LangGraph', 'Qdrant', 'Docker'],
+    description: {"en": "Document-grounded incident-triage backend targeting Cloudflare Workers. Python API, D1 text search, optional Vectorize, Workers AI and a TypeScript tool endpoint retrieve operational context; production readiness is not established.", "vi": "Backend phân loại sự cố dựa trên tài liệu, hướng tới Cloudflare Workers. API Python, tìm kiếm D1, Vectorize tùy chọn, Workers AI và endpoint công cụ TypeScript truy xuất ngữ cảnh vận hành; chưa xác lập mức sẵn sàng production."},
+    tech: ["Python", "FastAPI", "Cloudflare Workers", "D1", "Workers AI", "Vectorize", "TypeScript"],
     github: 'https://github.com/imtarget05/incidentiq',
     image: undefined,
     featured: true,
     order: 4,
     problem: 'Incident response is manual and slow; engineers waste time searching runbooks instead of resolving issues.',
     problemVi: 'Xử lý sự cố thủ công và chậm; kỹ sư mất thời gian tìm sổ chạy thay vì giải quyết sự cố.',
-    solution: 'RAG-based incident knowledge retrieval with MCP tool integration, LangGraph workflow orchestration, and AI-generated remediation suggestions with human-in-the-loop approval. 30-case local keyword run and 30-case local hybrid run with real Workers AI embeddings — 20/20 document ID Recall@5 and 10/10 abstentions.',
-    solutionVi: 'Truy xuất kiến thức sự cố dựa trên RAG với tích hợp công cụ MCP, điều phối quy trình LangGraph và đề xuất khắc phục do AI tạo với duyệt con người vào luồng. 30-case local keyword run và 30-case local hybrid run với embedding Workers AI thực — 20/20 Recall@5 mã tài liệu và 10/10 từ chối.',
-    architecture: 'FastAPI backend with RAG pipeline over Qdrant vector store, LangGraph for incident workflow orchestration, MCP servers for tool integration, React frontend for incident dashboard.',
+    solution: "A Python Worker API stores document metadata and text in D1, runs inline ETL by default with an optional queue consumer, and combines lexical retrieval with optional Vectorize search and Workers AI responses. A tenant-bound TypeScript tool adapter calls the API.",
+    solutionVi: "API Python Worker lưu metadata và văn bản trong D1, mặc định chạy ETL inline với consumer queue tùy chọn, kết hợp truy xuất từ khóa với Vectorize tùy chọn và phản hồi Workers AI. Adapter công cụ TypeScript gắn với tenant gọi API.",
+    architecture: "FastAPI-compatible Python Worker with D1 metadata/full-text search, Workers AI embeddings and responses, optional Vectorize retrieval, configurable inline/queued ETL, a lightweight web interface and a separate tenant-bound TypeScript tool endpoint.",
+    mermaid: `flowchart TB
+    Browser[Browser / Documents] --> API[Python Worker API]
+    Tool[TypeScript tenant-bound tools] --> API
+    API --> D1[(D1 metadata + FTS)]
+    API --> ETL[Inline ETL / optional queue]
+    ETL --> AI[Workers AI embeddings]
+    AI --> Vec[(Optional Vectorize index)]
+    API --> Retrieval[Hybrid retrieval / fallback]
+    Retrieval --> D1
+    Retrieval --> Vec
+    Retrieval --> Model[Workers AI response]`,
     engineeringDecisions: [
-      'RAG for grounded incident knowledge retrieval with citations',
-      'MCP for extensible tool integration across observability platforms',
-      'LangGraph for stateful incident lifecycle workflows',
-      'Human-in-the-loop approval for remediation actions'
+      "D1 lexical retrieval remains a fallback when optional semantic retrieval is unavailable",
+      "Inline ETL is the default; queue mode trades request duration for asynchronous failure handling",
+      "Separate D1 and Vectorize writes require explicit recovery and reindexing validation",
+      "The TypeScript tool endpoint binds authenticated API credentials to a tenant",
+      "Recorded synthetic/local evaluations are kept separate from live quality and production-readiness claims"
     ],
     evidence: [
-      { label: 'README and architecture docs', url: 'https://github.com/imtarget05/incidentiq/blob/main/README.md' },
-      { label: 'Local FTS AI evidence (30 cases)', url: 'https://github.com/imtarget05/incidentiq/blob/3d16c49116b491db8578b9a2ce367f316f1fff33/docs/evidence/local-fts-ai-2026-11-19.md' },
-      { label: 'Local hybrid AI evidence (30 cases)', url: 'https://github.com/imtarget05/incidentiq/blob/3d16c49116b491db8578b9a2ce367f316f1fff33/docs/evidence/local-hybrid-ai-2026-11-19.md' },
+      {
+        "label": "Source snapshot and deployment boundaries",
+        "url": "https://github.com/imtarget05/incidentiq/blob/d7e3e57e653950437bc08a730f3fd9f8c6289012/README.md"
+      },
+      {
+        "label": "Historical local FTS AI evidence — 19 Nov 2026",
+        "url": "https://github.com/imtarget05/incidentiq/blob/3d16c49116b491db8578b9a2ce367f316f1fff33/docs/evidence/local-fts-ai-2026-11-19.md"
+      },
+      {
+        "label": "Historical local hybrid evidence — 19 Nov 2026",
+        "url": "https://github.com/imtarget05/incidentiq/blob/3d16c49116b491db8578b9a2ce367f316f1fff33/docs/evidence/local-hybrid-ai-2026-11-19.md"
+      }
     ],
-    limitations: 'AI-generated suggestions require human review; not a fully autonomous incident resolution system. PRs #13, #14, #16 require review and are not on main. Local vector run excluded hosted Vectorize and ETL.',
-    status: 'Documented architecture and implementation; 30-case local keyword and hybrid runs verified (20/20 Recall@5). CI evidence pending fresh validation on main.',
+    limitations: "Live production deployment and readiness are not established. The 19 Nov 2026 local benchmark used SQLite FTS and an in-memory cosine index, excluding hosted Vectorize and ETL; it showed no retrieval gain over keyword search. Live multi-tenant authorization, ETL failure recovery and frontend authentication need separate validation.",
+    status: "Implemented source at d7e3e57. Historical 19 Nov 2026 local 30-case keyword/hybrid records report 20/20 document ID Recall@5 and 10/10 abstentions on one synthetic corpus; these do not establish semantic answer accuracy or hosted retrieval quality.",
     githubUrl: 'https://github.com/imtarget05/incidentiq',
     demoUrl: null,
   },
@@ -704,8 +724,8 @@ export const projects = [
     title: { en: 'Career Orientation - IT & Banking', vi: 'Định hướng Nghề nghiệp - CNTT & Ngân hàng' },
     category: { en: 'Professional Profile', vi: 'Bài bản Nghề nghiệp' },
     description: {
-      en: 'Software Engineer with background in Fullstack development, seeking backend/API developer position in banking sector. Skilled in Java Spring Boot, Python, Node.js, Cloud (AWS, Azure, Cloudflare), Database (SQL Server, PostgreSQL), and DevOps (Docker, Terraform). More than 3 months fullstack internship at ERA Group.',
-      vi: 'Kỹ sư Phần mềm có kinh nghiệm Fullstack, tìm vị tríBackend/API Developer tại ngân hàng. Năng lực Java Spring Boot, Python, Node.js, Cloud (AWS, Azure, Cloudflare), Cơ sở dữ liệu (SQL Server, PostgreSQL) và DevOps (Docker, Terraform). Thực tập fullstack hơn 3 tháng tại ERA Group.'
+      en: 'Software Engineer with background in Fullstack development, seeking backend/API developer position in banking sector. Skilled in Java Spring Boot, Python, Node.js, Cloud (AWS, Azure, Cloudflare), Database (SQL Server, PostgreSQL), and DevOps (Docker, Terraform). Completed a WordPress development internship at ERA Group from August to October 2026.',
+      vi: 'Kỹ sư Phần mềm có kinh nghiệm Fullstack, tìm vị trí Backend/API Developer tại ngân hàng. Năng lực Java Spring Boot, Python, Node.js, Cloud (AWS, Azure, Cloudflare), Cơ sở dữ liệu (SQL Server, PostgreSQL) và DevOps (Docker, Terraform). Đã thực tập phát triển WordPress tại ERA Group từ tháng 8 đến tháng 10/2026.'
     },
     tech: ['Java', 'Spring Boot', 'Python', 'Node.js', 'C#', '.NET', 'ASP.NET', 'SQL Server', 'PostgreSQL', 'AWS', 'Azure', 'Cloudflare', 'Docker', 'Terraform', 'Git', 'GitHub', 'GitLab'],
     github: 'https://github.com/imtarget05',
