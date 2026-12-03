@@ -9,13 +9,13 @@ flowchart TD
         BUILD_NEXT[Build: next build]
         BUILD_VITE[Build: npm run build --prefix immersive]
         PLAYWRIGHT[Playwright E2E Tests]
-        LIGHTHOUSE[Lighthouse CI]
+        LIGHTHOUSE[Lighthouse CI - blocking thresholds]
     end
 
     subgraph RENDER["☁️ Render Infrastructure"]
         WEB[Render Web Service - Docker]
         STATIC[Render Static Site - Vite dist]
-        HOOK[Render Deploy Hook]
+        HOOK[Manual promotion after verified preview]
     end
 
     subgraph ENV["🔐 Environment Variables (Render Dashboard)"]
@@ -34,9 +34,9 @@ flowchart TD
     CI --> PLAYWRIGHT
     CI --> LIGHTHOUSE
 
-    LIGHTHOUSE -->|All pass| HOOK
-    HOOK --> WEB
-    HOOK --> STATIC
+    LIGHTHOUSE -->|All quality gates pass| HOOK
+    HOOK -. credentials + deployment review required .-> WEB
+    HOOK -. credentials + deployment review required .-> STATIC
 
     WEB --> ENV
     STATIC --> ENV

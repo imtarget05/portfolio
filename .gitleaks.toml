@@ -1,0 +1,6 @@
+[allowlist]
+description = "Verified generic-key false positives: project architecture prose, not credentials."
+fingerprints = [
+  "9d471f3829ff80d7b903126e6abd76cfcd323cf5:src/content/data.ts:generic-api-key:332",
+  "9d471f3829ff80d7b903126e6abd76cfcd323cf5:src/content/data.ts.backup:generic-api-key:332",
+]

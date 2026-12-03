@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react'
 import { useLang } from './LanguageProvider'
 import { BarChart3, Layers, ShieldCheck, Code, Terminal, Database } from 'lucide-react'
 
-// Fallback stats khi chưa fetch được API
+// Fallback stats khi chưa fetch được API (chỉ dùng giá trị đã kiểm chứng)
 const defaultStats = {
-  publicRepos: '60',
-  flagshipProjects: '3',
-  engineeringDomains: '5+',
-  totalTestsPassing: '1,460+',
+  publicRepos: '—',
+  flagshipProjects: '4',
+  engineeringDomains: '6',
+  totalTestsPassing: 'CI gated',
 }
 
 export function EngineeringStats() {
@@ -25,13 +25,19 @@ export function EngineeringStats() {
     // Fetch stats from Cloudflare Workers API
     // Nếu chưa triển khai Workers, fallback vào default values
     fetch('/api/stats')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('Stats API unavailable')
+        return res.json()
+      })
       .then((data) => {
         setStats({
-          publicRepos: data.publicRepos,
-          flagshipProjects: data.flagshipProjects,
-          engineeringDomains: data.engineeringDomains,
-          totalTestsPassing: data.totalTestsPassing,
+          publicRepos: data.publicRepos != null ? String(data.publicRepos) : defaultStats.publicRepos,
+          flagshipProjects:
+            data.flagshipProjects != null ? String(data.flagshipProjects) : defaultStats.flagshipProjects,
+          engineeringDomains:
+            data.engineeringDomains != null ? String(data.engineeringDomains) : defaultStats.engineeringDomains,
+          totalTestsPassing:
+            data.totalTestsPassing != null ? String(data.totalTestsPassing) : defaultStats.totalTestsPassing,
         })
       })
       .catch(() => {

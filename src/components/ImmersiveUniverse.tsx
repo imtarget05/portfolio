@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useLang } from './LanguageProvider';
 import { Database, Package, Activity, Server } from 'lucide-react';
 import Link from 'next/link';
@@ -35,10 +35,20 @@ const projectNodes = [
 
 export function ImmersiveUniverse() {
   const { lang } = useLang();
-  const reducedMotion = useReducedMotion();
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
 
-  if (reducedMotion) {
+  useEffect(() => {
+    setMounted(true);
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setReducedMotion(media.matches);
+    updatePreference();
+    media.addEventListener('change', updatePreference);
+    return () => media.removeEventListener('change', updatePreference);
+  }, []);
+
+  if (mounted && reducedMotion) {
     return <ImmersiveFallback />;
   }
 
@@ -103,13 +113,18 @@ export function ImmersiveUniverse() {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
         {projectNodes.map((node) => (
           <button
             key={node.id}
+            type="button"
+            aria-label={node.title[lang]}
+            aria-pressed={selected === node.id}
             onClick={() => setSelected(selected === node.id ? null : node.id)}
-            className={`w-2 h-2 rounded-full transition-all ${selected === node.id ? 'w-12 bg-primary' : 'bg-muted-foreground/40 hover:bg-muted-foreground'}`}
-          />
+            className="w-6 h-6 flex items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+            <span className={`block h-2 rounded-full transition-all ${selected === node.id ? 'w-6 bg-primary' : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground'}`} />
+          </button>
         ))}
       </div>
     </div>
@@ -135,7 +150,7 @@ export function ImmersiveFallback() {
             <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-primary mb-3 ${node.color}`}>
               <node.icon size={20} strokeWidth={2.5} />
             </div>
-            <h4 className="font-bold text-foreground mb-2">{node.title.en}</h4>
+            <h2 className="font-bold text-foreground mb-2">{node.title.en}</h2>
             <p className="text-xs text-muted-foreground">{node.desc.en}</p>
           </div>
         ))}
@@ -168,7 +183,7 @@ export function ImmersiveContent() {
           </div>
           <div className="lg:w-1/2 space-y-6">
             <div className="bg-card border border-border rounded-xl p-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">{lang === 'en' ? 'FlashSale Backend' : 'FlashSale Backend'}</h3>
+              <h2 className="text-lg font-bold text-foreground mb-4">FlashSale Backend</h2>
               <p className="text-sm text-muted-foreground mb-4">{lang === 'en' ? 'Concurrent transaction processing with Redis atomic inventory, PostgreSQL outbox, RabbitMQ event relay.' : 'Xử lý giao dịch đồng thời với tồn kho nguyên tử Redis, outbox PostgreSQL, 중계 sự kiện RabbitMQ.'}</p>
               <div className="flex gap-2">
                 <span className="px-2 py-1 rounded border border-border/60 bg-background text-xs">Java</span>
@@ -179,7 +194,7 @@ export function ImmersiveContent() {
               </div>
             </div>
             <div className="bg-card border border-border rounded-xl p-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">{lang === 'en' ? 'AKS SRE Platform' : 'AKS SRE Platform'}</h3>
+              <h2 className="text-lg font-bold text-foreground mb-4">AKS SRE Platform</h2>
               <p className="text-sm text-muted-foreground mb-4">{lang === 'en' ? 'Infrastructure as Code with Terraform, Argo CD GitOps, OpenTelemetry observability on Azure AKS.' : 'Hạ tầng dưới dạng mã với Terraform, Argo CD GitOps, quan sát OpenTelemetry trên Azure AKS.'}</p>
               <div className="flex gap-2">
                 <span className="px-2 py-1 rounded border border-border/60 bg-background text-xs">Kubernetes</span>
@@ -190,7 +205,7 @@ export function ImmersiveContent() {
               </div>
             </div>
             <div className="bg-card border border-border rounded-xl p-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">{lang === 'en' ? 'QuanLyKho — Inventory & Treasury' : 'QuanLyKho — Quản lý kho & Sổ tài'}</h3>
+              <h2 className="text-lg font-bold text-foreground mb-4">{lang === 'en' ? 'QuanLyKho — Inventory & Treasury' : 'QuanLyKho — Quản lý kho & Sổ tài'}</h2>
               <p className="text-sm text-muted-foreground mb-4">{lang === 'en' ? 'Enterprise warehouse management with FastAPI, PostgreSQL, Flutter, double-entry bookkeeping, Maker–Checker.' : 'Quản lý kho doanh nghiệp với FastAPI, PostgreSQL, Flutter, sổ cái kép, Người tạo–Người duyệt.'}</p>
               <div className="flex gap-2">
                 <span className="px-2 py-1 rounded border border-border/60 bg-background text-xs">Python</span>

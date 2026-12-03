@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { useLang } from '@/components/LanguageProvider';
 import { certifications, education, contact, footer } from '@/content/data';
 import { Mail, Github, Linkedin, Download, FileText } from 'lucide-react';
 
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default function CareerCenter() {
-  const { lang } = useLang();
+  const lang = 'en';
 
   return (
     <section className="section" id="career">

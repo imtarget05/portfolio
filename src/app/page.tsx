@@ -10,19 +10,14 @@ import { Experience } from '@/components/Experience';
 import { Contact } from '@/components/Contact';
 import { ApplyCTA } from '@/components/ApplyCTA';
 import { Footer } from '@/components/Footer';
-import { LanguageProvider } from '@/components/LanguageProvider';
-import { ModeProvider } from '@/components/ModeProvider';
 import { ChatWidget } from '@/components/ChatWidget';
 import { EngineeringStats } from '@/components/EngineeringStats';
-import { ModeToggle } from '@/components/ModeToggle';
 
 export default function Home() {
   return (
-    <ModeProvider>
-      <LanguageProvider>
-        <main className="flex-grow">
+    <>
+      <main className="flex-grow">
           <Hero3D />
-          <ModeToggle />
           <EngineeringStats />
           <CVTimeline />
           <About />
@@ -35,9 +30,8 @@ export default function Home() {
           <Contact />
           <ApplyCTA />
           <ChatWidget />
-        </main>
-        <Footer />
-      </LanguageProvider>
-    </ModeProvider>
+      </main>
+      <Footer />
+    </>
   );
 }

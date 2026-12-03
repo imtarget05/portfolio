@@ -8,11 +8,12 @@ export const metadata = {
 };
 
 interface RolePageProps {
-  params: { role: string };
+  params: Promise<{ role: string }>;
 }
 
-export default function RolePage({ params }: RolePageProps) {
-  const role = params.role as RoleKey;
+export default async function RolePage({ params }: RolePageProps) {
+  const { role: roleParam } = await params;
+  const role = roleParam as RoleKey;
   const config = roleConfigs[role];
 
   if (!Object.prototype.hasOwnProperty.call(roleConfigs, role)) notFound();

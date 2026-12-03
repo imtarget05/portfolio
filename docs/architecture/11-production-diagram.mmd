@@ -4,22 +4,20 @@ flowchart TD
         T[Technical Lead]
     end
 
-    subgraph CF["☁️ Cloudflare Edge"]
+    subgraph TARGET["🎯 Intended edge routing — not verified/deployed"]
         DNS[Cloudflare DNS]
         TLS[Cloudflare TLS / HTTPS]
         CDN[Cloudflare CDN Cache]
         WAF[Cloudflare WAF / Rate Limit]
     end
 
-    subgraph STATIC["📦 Static Assets (Workers Pages)"]
+    subgraph STATIC["📦 Static Assets (Cloudflare Workers Assets — LIVE *.workers.dev)"]
         IMM[Immersive 3D App - Vite Build]
         ASSETS[CSS, JS, Images, 3D Models]
     end
 
-    subgraph API["🔧 Serverless API (Workers)"]
-        CHAT[Chat API - /api/chat]
-        HEALTH[Health Check - /api/health]
-        AI[Cloudflare Workers AI + Vectorize]
+    subgraph API["🔧 Serverless API (Cloudflare Workers — LIVE *.workers.dev)"]
+        HEALTH[Health, Projects, Roles, Evidence, Stats]
     end
 
     subgraph RENDER["🐳 Render Web Service (Docker)"]
@@ -33,15 +31,15 @@ flowchart TD
         ALERT[Alerting]
     end
 
-    V --> DNS
-    T --> DNS
+    V -. production URL currently Render 404 .-> DNS
+    T -. production URL currently Render 404 .-> DNS
     DNS --> TLS
     TLS --> WAF
     WAF --> CDN
 
-    CDN -->|/immersive/*| STATIC
-    CDN -->|/api/*| API
-    CDN -->|/*| NEXT
+    CDN -. intended route /immersive/* .-> STATIC
+    CDN -. intended route /api/* .-> API
+    CDN -. intended route /* .-> NEXT
 
     STATIC --> ASSETS
     API --> CHAT
