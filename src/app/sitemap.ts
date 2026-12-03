@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 
-const baseUrl = 'https://portfolio-of-mainguyenbinhtan.onrender.com';
+const baseUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-67sm.onrender.com'
+).replace(/\/$/, '');
 
 const roles = ['backend', 'devops', 'ai', 'network', 'bank', 'erp'] as const;
 const projects = ['flashsale', 'aks-sre', 'quanlykho', 'incidentiq', 'doc-intelligence', 'minierp', 'opsbridge', 'creditflow', 'apexinspect-ai', 'adaptiveops', 'career-orientation'] as const;
